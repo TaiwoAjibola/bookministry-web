@@ -4,10 +4,18 @@ import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { useAuth } from '@/lib/auth'
-import { getUserBorrows, getBook, getUserReadingPlan } from '@/lib/db'
+import { getUserBorrows, getUserReadingPlan } from '@/lib/db'
 import { getAllLocalProgress } from '@/lib/localStorage'
-import { HiOutlineBookOpen, HiOutlineCalendar, HiOutlineArrowRight } from 'react-icons/hi'
-import type { Borrow, Book, ReadingPlan } from '@/types'
+import {
+  HiOutlineBookOpen,
+  HiOutlineCalendar,
+  HiOutlineArrowRight,
+  HiOutlineUser,
+  HiOutlineLogout,
+  HiOutlineClock,
+  HiOutlineCheckCircle,
+} from 'react-icons/hi'
+import type { Borrow, ReadingPlan } from '@/types'
 
 export default function ProfilePage() {
   const { user, profile, loading: authLoading, logout } = useAuth()
@@ -20,7 +28,6 @@ export default function ProfilePage() {
   useEffect(() => {
     if (authLoading) return
     if (!user) {
-      // Show local progress for guests
       const local = getAllLocalProgress()
       setLocalBooks(Object.keys(local))
       setLoading(false)
@@ -37,134 +44,173 @@ export default function ProfilePage() {
   }, [user, authLoading])
 
   if (authLoading || loading) {
-    return <div className="flex items-center justify-center min-h-[60vh]"><p className="text-zinc-500">Loading...</p></div>
+    return (
+      <div className="pt-20 min-h-screen flex items-center justify-center bg-zinc-50">
+        <div className="w-10 h-10 border-4 border-primary/20 border-t-primary rounded-full animate-spin" />
+      </div>
+    )
   }
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="flex items-center justify-between mb-8">
-        <div>
-          <h1 className="text-2xl font-bold text-zinc-900">
-            {user ? profile?.display_name || 'Profile' : 'Guest'}
-          </h1>
-          <p className="text-sm text-zinc-500">
-            {user ? profile?.email : 'Reading progress is saved on this device.'}
-          </p>
-        </div>
-        {user ? (
-          <button
-            onClick={logout}
-            className="text-sm text-zinc-600 hover:text-zinc-900"
-          >
-            Sign Out
-          </button>
-        ) : (
-          <Link
-            href="/auth"
-            className="bg-zinc-900 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-zinc-800 transition-colors"
-          >
-            Sign In
-          </Link>
-        )}
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* For signed-in users: borrows */}
-        {user && (
-          <div className="bg-white rounded-xl border border-zinc-200 p-6">
-            <h2 className="text-lg font-semibold text-zinc-900 mb-4 flex items-center gap-2">
-              <HiOutlineBookOpen className="w-5 h-5" />
-              Borrowed Books
-            </h2>
-            {borrows.length === 0 ? (
-              <p className="text-sm text-zinc-500">No books borrowed yet.</p>
-            ) : (
-              <ul className="space-y-3">
-                {borrows.map((b) => (
-                  <li key={b.id} className="flex items-center justify-between text-sm">
-                    <span className="text-zinc-700">{b.book_id}</span>
-                    <span className={`text-xs ${
-                      b.status === 'active' ? 'text-green-600' : 'text-zinc-400'
-                    }`}>
-                      {b.status}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        )}
-
-        {/* Personal reading plan */}
-        {user && (
-          <div className="bg-white rounded-xl border border-zinc-200 p-6">
-            <h2 className="text-lg font-semibold text-zinc-900 mb-4 flex items-center gap-2">
-              <HiOutlineCalendar className="w-5 h-5" />
-              Reading Plan
-            </h2>
-            {personalPlan ? (
+    <div className="pt-20 lg:pt-24 min-h-screen bg-zinc-50/50">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* Profile Header */}
+        <div className="bg-white rounded-2xl border border-zinc-100 p-6 sm:p-8 shadow-sm mb-6">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-4">
+              <div className="w-14 h-14 bg-purple-bg rounded-2xl flex items-center justify-center">
+                <HiOutlineUser className="w-7 h-7 text-primary" />
+              </div>
               <div>
-                <p className="text-sm font-medium text-zinc-900 mb-2">{personalPlan.title}</p>
-                <p className="text-xs text-zinc-500 mb-3">
-                  {personalPlan.entries.filter((e) => e.completed).length} of {personalPlan.entries.length} days complete
+                <h1 className="font-heading text-xl font-bold text-zinc-900">
+                  {user ? profile?.display_name || 'Reader' : 'Guest Reader'}
+                </h1>
+                <p className="text-sm text-zinc-500">
+                  {user ? profile?.email : 'Progress saved on this device'}
                 </p>
-                <Link
-                  href="/bible"
-                  className="text-sm font-medium text-zinc-900 hover:text-zinc-600 flex items-center gap-1"
-                >
-                  View Plan <HiOutlineArrowRight className="w-4 h-4" />
-                </Link>
               </div>
+            </div>
+            {user ? (
+              <button
+                onClick={logout}
+                className="flex items-center gap-1.5 px-4 py-2 text-sm text-zinc-600 hover:text-red-500 rounded-xl hover:bg-red-50 transition-all"
+              >
+                <HiOutlineLogout className="w-4 h-4" />
+                Sign Out
+              </button>
             ) : (
-              <div>
-                <p className="text-sm text-zinc-500 mb-3">No personal plan yet.</p>
-                <Link
-                  href="/bible"
-                  className="text-sm font-medium text-zinc-900 hover:text-zinc-600"
-                >
-                  Create one
-                </Link>
-              </div>
+              <Link
+                href="/auth"
+                className="bg-primary text-white px-5 py-2.5 rounded-xl text-sm font-medium hover:bg-primary-dark transition-all shadow-sm"
+              >
+                Sign In
+              </Link>
             )}
           </div>
-        )}
+        </div>
 
-        {/* Guest: local progress */}
-        {!user && (
-          <>
-            <div className="bg-white rounded-xl border border-zinc-200 p-6">
-              <h2 className="text-lg font-semibold text-zinc-900 mb-4">Local Progress</h2>
-              {localBooks.length === 0 ? (
-                <p className="text-sm text-zinc-500">No reading progress saved on this device.</p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* Borrowed Books */}
+          {user && (
+            <div className="bg-white rounded-2xl border border-zinc-100 p-6 shadow-sm">
+              <h2 className="font-heading font-semibold text-zinc-900 mb-4 flex items-center gap-2">
+                <HiOutlineBookOpen className="w-5 h-5 text-primary" />
+                Borrowed Books
+              </h2>
+              {borrows.length === 0 ? (
+                <div className="text-center py-8">
+                  <HiOutlineBookOpen className="w-10 h-10 text-zinc-200 mx-auto mb-3" />
+                  <p className="text-sm text-zinc-500">No books borrowed yet.</p>
+                  <Link href="/library" className="text-sm text-primary hover:text-primary-dark mt-2 inline-block">
+                    Browse library
+                  </Link>
+                </div>
               ) : (
-                <ul className="space-y-2">
-                  {localBooks.map((bookId) => (
-                    <li key={bookId} className="text-sm">
-                      <Link
-                        href={`/reader/${bookId}`}
-                        className="text-zinc-700 hover:text-zinc-900 hover:underline"
-                      >
-                        Continue reading →
-                      </Link>
+                <ul className="space-y-3">
+                  {borrows.map((b) => (
+                    <li key={b.id} className="flex items-center justify-between text-sm p-3 bg-zinc-50 rounded-xl">
+                      <div>
+                        <p className="font-medium text-zinc-900 truncate max-w-[180px]">{b.book_id}</p>
+                        <p className="text-xs text-zinc-400 mt-0.5">
+                          {new Date(b.borrowed_at).toLocaleDateString()}
+                        </p>
+                      </div>
+                      <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${
+                        b.status === 'active' ? 'bg-green-50 text-green-700' : 'bg-zinc-100 text-zinc-500'
+                      }`}>
+                        {b.status}
+                      </span>
                     </li>
                   ))}
                 </ul>
               )}
             </div>
-            <div className="bg-white rounded-xl border border-zinc-200 p-6">
-              <h2 className="text-lg font-semibold text-zinc-900 mb-4">Sync Your Progress</h2>
-              <p className="text-sm text-zinc-500 mb-4">
-                Sign in to sync your reading progress across devices.
-              </p>
-              <Link
-                href="/auth"
-                className="inline-flex bg-zinc-900 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-zinc-800 transition-colors"
-              >
-                Sign In / Create Account
-              </Link>
+          )}
+
+          {/* Reading Plan */}
+          {user && (
+            <div className="bg-white rounded-2xl border border-zinc-100 p-6 shadow-sm">
+              <h2 className="font-heading font-semibold text-zinc-900 mb-4 flex items-center gap-2">
+                <HiOutlineCalendar className="w-5 h-5 text-primary" />
+                Reading Plan
+              </h2>
+              {personalPlan ? (
+                <div>
+                  <p className="font-medium text-zinc-900 mb-1">{personalPlan.title}</p>
+                  <div className="flex items-center gap-2 text-sm text-zinc-500 mb-4">
+                    <HiOutlineCheckCircle className="w-4 h-4 text-green-500" />
+                    {personalPlan.entries.filter((e) => e.completed).length} of{' '}
+                    {personalPlan.entries.length} days complete
+                  </div>
+                  <Link
+                    href="/bible"
+                    className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:text-primary-dark transition-colors"
+                  >
+                    View Plan <HiOutlineArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              ) : (
+                <div className="text-center py-8">
+                  <HiOutlineCalendar className="w-10 h-10 text-zinc-200 mx-auto mb-3" />
+                  <p className="text-sm text-zinc-500 mb-3">No personal plan yet.</p>
+                  <Link
+                    href="/bible"
+                    className="text-sm text-primary hover:text-primary-dark"
+                  >
+                    Create one
+                  </Link>
+                </div>
+              )}
             </div>
-          </>
-        )}
+          )}
+
+          {/* Guest: Local Progress */}
+          {!user && (
+            <>
+              <div className="bg-white rounded-2xl border border-zinc-100 p-6 shadow-sm">
+                <h2 className="font-heading font-semibold text-zinc-900 mb-4 flex items-center gap-2">
+                  <HiOutlineClock className="w-5 h-5 text-primary" />
+                  Local Progress
+                </h2>
+                {localBooks.length === 0 ? (
+                  <div className="text-center py-8">
+                    <HiOutlineBookOpen className="w-10 h-10 text-zinc-200 mx-auto mb-3" />
+                    <p className="text-sm text-zinc-500">No reading progress yet.</p>
+                    <Link href="/library" className="text-sm text-primary hover:text-primary-dark mt-2 inline-block">
+                      Start reading
+                    </Link>
+                  </div>
+                ) : (
+                  <ul className="space-y-2">
+                    {localBooks.map((bookId) => (
+                      <li key={bookId}>
+                        <Link
+                          href={`/reader/${bookId}`}
+                          className="flex items-center gap-2 text-sm text-zinc-700 hover:text-primary p-2 hover:bg-purple-bg rounded-xl transition-all"
+                        >
+                          <HiOutlineBookOpen className="w-4 h-4 text-primary/50" />
+                          Continue reading
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+              <div className="bg-gradient-to-br from-primary to-primary-dark rounded-2xl p-6 shadow-sm text-white">
+                <h2 className="font-heading font-semibold text-lg mb-2">Sync Your Progress</h2>
+                <p className="text-sm text-primary-light mb-5">
+                  Sign in to keep your reading progress synced across all your devices.
+                </p>
+                <Link
+                  href="/auth"
+                  className="inline-flex bg-white text-primary px-5 py-2.5 rounded-xl text-sm font-medium hover:bg-zinc-100 transition-all"
+                >
+                  Sign In / Create Account
+                </Link>
+              </div>
+            </>
+          )}
+        </div>
       </div>
     </div>
   )

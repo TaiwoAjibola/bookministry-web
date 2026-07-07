@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useAuth } from '@/lib/auth'
-import { HiOutlineBookOpen } from 'react-icons/hi'
+import { HiOutlineBookOpen, HiOutlineMail, HiOutlineLockClosed, HiOutlineUser } from 'react-icons/hi'
 
 export default function AuthPage() {
   const router = useRouter()
@@ -35,59 +35,73 @@ export default function AuthPage() {
   }
 
   return (
-    <div className="min-h-[80vh] flex items-center justify-center px-4">
+    <div className="pt-20 lg:pt-24 min-h-screen bg-gradient-to-br from-purple-bg via-white to-warm-bg flex items-center justify-center px-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <HiOutlineBookOpen className="w-12 h-12 mx-auto text-zinc-900 mb-3" />
-          <h1 className="text-2xl font-bold text-zinc-900">
-            {mode === 'signin' ? 'Welcome Back' : 'Create Account'}
+          <div className="w-14 h-14 bg-primary rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-sm">
+            <HiOutlineBookOpen className="w-7 h-7 text-white" />
+          </div>
+          <h1 className="font-heading text-2xl font-bold text-zinc-900">
+            {mode === 'signin' ? 'Welcome Back' : 'Join Book Ministry'}
           </h1>
-          <p className="text-sm text-zinc-500 mt-1">
+          <p className="text-zinc-500 mt-1.5 text-sm">
             {mode === 'signin'
               ? 'Sign in to sync your reading across devices.'
-              : 'Create an account to track your reading progress.'}
+              : 'Create an account to track your reading journey.'}
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="bg-white rounded-xl border border-zinc-200 p-6 space-y-4">
+        <form onSubmit={handleSubmit} className="bg-white rounded-2xl border border-zinc-100 p-6 sm:p-8 shadow-sm space-y-5">
           {mode === 'signup' && (
             <div>
-              <label className="block text-sm font-medium text-zinc-700 mb-1">Display Name</label>
-              <input
-                type="text"
-                value={displayName}
-                onChange={(e) => setDisplayName(e.target.value)}
-                className="w-full px-3 py-2 border border-zinc-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-zinc-900"
-                required
-              />
+              <label className="block text-sm font-medium text-zinc-700 mb-1.5">Display Name</label>
+              <div className="relative">
+                <HiOutlineUser className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />
+                <input
+                  type="text"
+                  value={displayName}
+                  onChange={(e) => setDisplayName(e.target.value)}
+                  className="w-full pl-10 pr-4 py-2.5 border border-zinc-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
+                  placeholder="Your name"
+                  required
+                />
+              </div>
             </div>
           )}
 
           <div>
-            <label className="block text-sm font-medium text-zinc-700 mb-1">Email</label>
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-3 py-2 border border-zinc-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-zinc-900"
-              required
-            />
+            <label className="block text-sm font-medium text-zinc-700 mb-1.5">Email</label>
+            <div className="relative">
+              <HiOutlineMail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="w-full pl-10 pr-4 py-2.5 border border-zinc-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
+                placeholder="you@example.com"
+                required
+              />
+            </div>
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-zinc-700 mb-1">Password</label>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-3 py-2 border border-zinc-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-zinc-900"
-              required
-              minLength={6}
-            />
+            <label className="block text-sm font-medium text-zinc-700 mb-1.5">Password</label>
+            <div className="relative">
+              <HiOutlineLockClosed className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full pl-10 pr-4 py-2.5 border border-zinc-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
+                placeholder="At least 6 characters"
+                required
+                minLength={6}
+              />
+            </div>
           </div>
 
           {error && (
-            <div className="bg-red-50 border border-red-200 rounded-lg p-3 text-sm text-red-700">
+            <div className="bg-red-50 border border-red-200 rounded-xl p-3.5 text-sm text-red-700">
               {error}
             </div>
           )}
@@ -95,19 +109,19 @@ export default function AuthPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-zinc-900 text-white py-2.5 rounded-lg text-sm font-medium hover:bg-zinc-800 disabled:opacity-50 transition-colors"
+            className="w-full bg-primary text-white py-3 rounded-xl font-medium hover:bg-primary-dark disabled:opacity-50 transition-all shadow-sm"
           >
             {loading ? 'Please wait...' : mode === 'signin' ? 'Sign In' : 'Create Account'}
           </button>
 
-          <div className="text-center text-sm text-zinc-500">
+          <div className="text-center text-sm text-zinc-500 pt-1">
             {mode === 'signin' ? (
               <>
                 Don&apos;t have an account?{' '}
                 <button
                   type="button"
                   onClick={() => { setMode('signup'); setError('') }}
-                  className="text-zinc-900 font-medium hover:underline"
+                  className="text-primary font-medium hover:text-primary-dark transition-colors"
                 >
                   Sign Up
                 </button>
@@ -118,7 +132,7 @@ export default function AuthPage() {
                 <button
                   type="button"
                   onClick={() => { setMode('signin'); setError('') }}
-                  className="text-zinc-900 font-medium hover:underline"
+                  className="text-primary font-medium hover:text-primary-dark transition-colors"
                 >
                   Sign In
                 </button>
@@ -128,8 +142,7 @@ export default function AuthPage() {
         </form>
 
         <p className="text-center text-xs text-zinc-400 mt-6">
-          You don&apos;t need an account to browse or read books.
-          Signing up lets you sync progress across devices.
+          No account needed to browse or read books. Signing up lets you sync progress across devices.
         </p>
       </div>
     </div>
