@@ -50,17 +50,244 @@ export default function HomePage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-purple-bg">
-        <div className="text-center">
-          <div className="w-12 h-12 border-4 border-primary/20 border-t-primary rounded-full animate-spin mx-auto mb-4" />
-          <p className="text-zinc-500 font-body">Loading...</p>
+      <div className="min-h-screen bg-black relative overflow-hidden">
+        <style>
+          {`
+            @keyframes lightBeam {
+              0% { transform: translateX(-100vw) translateY(100vh); opacity: 0; }
+              10% { opacity: 0.8; }
+              40% { transform: translateX(0) translateY(0); opacity: 1; }
+              60% { opacity: 0; }
+              100% { transform: translateX(100vw) translateY(-100vh); opacity: 0; }
+            }
+            .animate-lightBeam {
+              animation: lightBeam 3s ease-out forwards;
+            }
+            @keyframes bookReveal {
+              0% { transform: translateY(50px) scale(0.9); opacity: 0; }
+              50% { transform: translateY(0) scale(1); opacity: 1; }
+              100% { transform: translateY(0) scale(1); opacity: 1; }
+            }
+            .animate-bookReveal {
+              animation: bookReveal 1.5s ease-out forwards;
+              animation-delay: 2s;
+            }
+            @keyframes bookOpen {
+              0% { transform: perspective(600px) rotateY(0deg); }
+              50% { transform: perspective(600px) rotateY(-45deg); }
+              100% { transform: perspective(600px) rotateY(0deg); }
+            }
+            .animate-bookOpen {
+              animation: bookOpen 2s ease-in-out forwards;
+              animation-delay: 3.5s;
+              transform-origin: left center;
+            }
+            @keyframes typographyReveal {
+              0% { opacity: 0; transform: translateY(20px); }
+              100% { opacity: 1; transform: translateY(0); }
+            }
+            .animate-typographyReveal {
+              animation: typographyReveal 1s ease-out forwards;
+              animation-delay: 4.5s;
+            }
+            @keyframes ambientPulse {
+              0%, 100% { opacity: 0.3; }
+              50% { opacity: 0.5; }
+            }
+            .animate-ambientPulse {
+              animation: ambientPulse 4s ease-in-out infinite;
+            }
+            @keyframes subtleFloat {
+              0%, 100% { transform: translateY(0px); }
+              50% { transform: translateY(-15px); }
+            }
+            .animate-subtleFloat {
+              animation: subtleFloat 6s ease-in-out infinite;
+            }
+          `}
+        </style>
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute inset-0 bg-gradient-to-b from-black via-zinc-900 to-black animate-ambientPulse" />
+          <div className="w-1 h-1 bg-white rounded-full animate-lightBeam" />
+        </div>
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div className="text-center z-10 px-8">
+            <div className="relative inline-block mb-12">
+              <div className="w-32 h-48 bg-gradient-to-br from-zinc-900 to-zinc-800 rounded-sm shadow-2xl border border-zinc-700 animate-bookReveal transform -rotate-3">
+                <div className="absolute top-0 left-0 w-full h-1 bg-primary rounded-t-sm animate-bookOpen origin-left" />
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="w-24 h-36 bg-gradient-to-br from-zinc-800 to-zinc-700 rounded-sm transform rotate-3 animate-bookOpen origin-left" style={{ animationDelay: '4s' }}>
+                    <div className="absolute top-0 left-0 w-full h-1 bg-accent rounded-t-sm animate-bookOpen origin-left" style={{ animationDelay: '5s' }} />
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="space-y-4 animate-typographyReveal">
+              <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight">
+                Preserving Biblical Truth
+              </h1>
+              <p className="text-base sm:text-lg text-zinc-400 font-body font-light tracking-wide">
+                For Every Generation
+              </p>
+            </div>
+          </div>
+        </div>
+        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-typographyReveal" style={{ animationDelay: '5.5s' }}>
+          <div className="flex flex-col items-center gap-2">
+            <p className="text-xs text-zinc-500 font-body tracking-widest uppercase">Scroll to Begin Journey</p>
+            <div className="w-px h-16 bg-gradient-to-b from-zinc-500 to-transparent animate-pulse" />
+          </div>
         </div>
       </div>
     )
   }
 
   return (
-    <div className="overflow-hidden">
+    <div className="bg-white relative">
+      {/* ─── Cinematic Entrance ─── */}
+      <section id="entrance" className="relative min-h-screen bg-black overflow-hidden">
+        <style>
+          {`
+            @keyframes cameraPan {
+              0% { transform: translateX(-10%) scale(1.1); }
+              50% { transform: translateX(0) scale(1); }
+              100% { transform: translateX(10%) scale(1.05); }
+            }
+            .animate-cameraPan {
+              animation: cameraPan 20s ease-in-out infinite;
+            }
+            @keyframes bookShelfFloat {
+              0%, 100% { transform: translateY(0px); }
+              50% { transform: translateY(-20px); }
+            }
+            .animate-bookShelfFloat {
+              animation: bookShelfFloat 8s ease-in-out infinite;
+            }
+            @keyframes bookSlideIn {
+              0% { transform: translateX(-100%) rotateY(45deg); opacity: 0; }
+              50% { opacity: 0.8; }
+              100% { transform: translateX(0) rotateY(0deg); opacity: 1; }
+            }
+            .animate-bookSlideIn {
+              animation: bookSlideIn 2s ease-out forwards;
+            }
+            @keyframes typographyReveal {
+              0% { opacity: 0; transform: translateY(30px); }
+              100% { opacity: 1; transform: translateY(0); }
+            }
+            .animate-typographyReveal {
+              animation: typographyReveal 1.5s ease-out forwards;
+            }
+            @keyframes textGlow {
+              0%, 100% { text-shadow: 0 0 30px rgba(124, 58, 237, 0.3); }
+              50% { text-shadow: 0 0 50px rgba(124, 58, 237, 0.6); }
+            }
+            .animate-textGlow {
+              animation: textGlow 4s ease-in-out infinite;
+            }
+          `}
+        </style>
+        <div className="absolute inset-0">
+          <div className="absolute inset-0 bg-gradient-to-b from-black via-zinc-900 to-zinc-800 animate-cameraPan" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/30" />
+        </div>
+        
+        <div className="relative z-10 min-h-screen flex items-center justify-center">
+          <div className="max-w-6xl mx-auto px-6 lg:px-12 w-full">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+              <div className="text-white space-y-8">
+                <div className="inline-flex items-center gap-3 bg-white/10 backdrop-blur-md px-6 py-2 rounded-full border border-white/20">
+                  <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
+                  <span className="text-sm font-body tracking-wider uppercase">Digital Experience</span>
+                </div>
+                
+                <h2 className="font-heading text-5xl lg:text-7xl font-bold leading-tight">
+                  <span className="block mb-2">A Library Where</span>
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-primary to-white animate-textGlow">
+                    Truth Preserves Itself
+                  </span>
+                </h2>
+                
+                <p className="font-body text-lg lg:text-xl text-zinc-300 leading-relaxed max-w-lg">
+                  Experience the ministry's eternal collection of biblical resources. Every generation, every study, every moment of divine truth preserved in a sacred digital sanctuary.
+                </p>
+                
+                <div className="flex flex-wrap gap-4 pt-8">
+                  <button 
+                    onClick={() => document.getElementById('library')?.scrollIntoView({ behavior: 'smooth' })}
+                    className="group relative px-8 py-4 bg-primary text-white rounded-xl font-medium overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-primary/30"
+                  >
+                    <span className="relative z-10 flex items-center gap-2">
+                      Enter the Library
+                      <svg className="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                      </svg>
+                    </span>
+                    <div className="absolute inset-0 bg-gradient-to-r from-primary-dark to-primary-light transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300" />
+                  </button>
+                  
+                  <button 
+                    onClick={() => document.getElementById('story')?.scrollIntoView({ behavior: 'smooth' })}
+                    className="px-8 py-4 bg-white/10 backdrop-blur-md text-white rounded-xl font-medium border border-white/20 hover:bg-white/20 transition-all duration-300 hover:scale-105"
+                  >
+                    Discover the Story
+                  </button>
+                </div>
+              </div>
+              
+              <div className="relative">
+                <div className="relative transform perspective-1000 rotate-y-6 hover:rotate-y-12 transition-transform duration-700">
+                  <div className="absolute -inset-4 bg-gradient-to-r from-primary/30 to-accent/30 rounded-2xl blur-2xl animate-pulse" />
+                  <div className="relative bg-zinc-900/80 backdrop-blur-sm rounded-2xl border border-zinc-700 p-8 transform hover:scale-105 transition-transform duration-500">
+                    <div className="flex items-center gap-4 mb-6">
+                      <div className="w-12 h-12 bg-gradient-to-br from-primary to-primary-dark rounded-lg flex items-center justify-center">
+                        <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18 5.754 18 7.5 18s3.332-.477 4.5-1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18 18.247 18 16.5 18c-1.746 0-3.332-.477-4.5-1.253" />
+                        </svg>
+                      </div>
+                      <div>
+                        <h3 className="font-heading text-xl font-bold text-white">1,500+ Books</h3>
+                        <p className="text-zinc-400 text-sm">Theological Works</p>
+                      </div>
+                    </div>
+                    
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between">
+                        <span className="text-zinc-300 text-sm">Progress</span>
+                        <span className="text-green-400 text-sm font-medium">72%</span>
+                      </div>
+                      <div className="w-full bg-zinc-700 rounded-full h-2">
+                        <div className="bg-gradient-to-r from-primary to-accent h-2 rounded-full w-[72%] animate-pulse" />
+                      </div>
+                      
+                      <div className="grid grid-cols-2 gap-4 mt-6">
+                        <div className="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700">
+                          <div className="text-xs text-zinc-500 mb-1">Next Read</div>
+                          <div className="text-sm font-medium text-white">Romans 12:1-8</div>
+                        </div>
+                        <div className="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700">
+                          <div className="text-xs text-zinc-500 mb-1">Today&apos;s Verse</div>
+                          <div className="text-sm font-medium text-white">John 3:16</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div className="absolute bottom-12 left-1/2 transform -translate-x-1/2 animate-subtleFloat">
+          <div className="flex flex-col items-center gap-3">
+            <span className="text-xs text-zinc-500 font-body tracking-wider uppercase">Continue Your Journey</span>
+            <div className="w-px h-20 bg-gradient-to-b from-zinc-500 to-transparent" />
+            <svg className="w-6 h-6 text-zinc-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+          </div>
+        </div>
+      </section>
       {/* ─── Hero ─── */}
       <section className="relative min-h-[90vh] flex items-center bg-gradient-to-br from-purple-bg via-white to-warm-bg pt-20">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
