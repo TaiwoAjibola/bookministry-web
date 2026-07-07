@@ -27,20 +27,23 @@ export default function HomePage() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    Promise.all([
+    Promise.allSettled([
       getFeaturedBooks('month'),
       getFeaturedBooks('week'),
       getCategories(),
       getBooks({ limitCount: 8 }),
       getChurchReadingPlan(),
       getDailyVerse(),
-    ]).then(([month, week, cats, recent, plan, verse]) => {
-      setBookOfMonth(month[0] ?? null)
-      setBookOfWeek(week[0] ?? null)
-      setCategories(cats)
-      setRecentBooks(recent)
-      setReadingPlan(plan)
-      setDailyVerse(verse)
+    ]).then((results) => {
+      const [month, week, cats, recent, plan, verse] = results.map(
+        (r) => (r.status === 'fulfilled' ? r.value : null) as any
+      )
+      setBookOfMonth(month?.[0] ?? null)
+      setBookOfWeek(week?.[0] ?? null)
+      setCategories(Array.isArray(cats) ? cats : [])
+      setRecentBooks(Array.isArray(recent) ? recent : [])
+      setReadingPlan(plan ?? null)
+      setDailyVerse(verse ?? null)
       setLoading(false)
     })
   }, [])

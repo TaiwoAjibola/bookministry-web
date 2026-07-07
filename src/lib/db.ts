@@ -14,18 +14,22 @@ import type {
 // ─── Categories ───────────────────────────────────────────────
 
 export async function getCategories(): Promise<Category[]> {
-  const { data } = await supabase!
-    .from('categories')
-    .select('*')
-    .order('sort_order', { ascending: true })
-  return data ?? []
+  try {
+    const { data } = await supabase!
+      .from('categories')
+      .select('*')
+      .order('sort_order', { ascending: true })
+    return data ?? []
+  } catch { return [] }
 }
 
 export async function getSubcategories(categoryId?: string): Promise<Subcategory[]> {
-  let query = supabase!.from('subcategories').select('*').order('sort_order', { ascending: true })
-  if (categoryId) query = query.eq('category_id', categoryId)
-  const { data } = await query
-  return data ?? []
+  try {
+    let query = supabase!.from('subcategories').select('*').order('sort_order', { ascending: true })
+    if (categoryId) query = query.eq('category_id', categoryId)
+    const { data } = await query
+    return data ?? []
+  } catch { return [] }
 }
 
 // ─── Books ────────────────────────────────────────────────────
@@ -36,35 +40,43 @@ export async function getBooks(options?: {
   accessType?: string
   limitCount?: number
 }): Promise<Book[]> {
-  let query = supabase!.from('books').select('*').order('created_at', { ascending: false })
-  if (options?.categoryId) query = query.eq('category_id', options.categoryId)
-  if (options?.subcategoryId) query = query.eq('subcategory_id', options.subcategoryId)
-  if (options?.accessType) query = query.eq('access_type', options.accessType)
-  if (options?.limitCount) query = query.limit(options.limitCount)
-  const { data } = await query
-  return data ?? []
+  try {
+    let query = supabase!.from('books').select('*').order('created_at', { ascending: false })
+    if (options?.categoryId) query = query.eq('category_id', options.categoryId)
+    if (options?.subcategoryId) query = query.eq('subcategory_id', options.subcategoryId)
+    if (options?.accessType) query = query.eq('access_type', options.accessType)
+    if (options?.limitCount) query = query.limit(options.limitCount)
+    const { data } = await query
+    return data ?? []
+  } catch { return [] }
 }
 
 export async function getBook(id: string): Promise<Book | null> {
-  const { data } = await supabase!.from('books').select('*').eq('id', id).maybeSingle()
-  return data
+  try {
+    const { data } = await supabase!.from('books').select('*').eq('id', id).maybeSingle()
+    return data
+  } catch { return null }
 }
 
 export async function getFeaturedBooks(type: 'month' | 'week'): Promise<Book[]> {
-  const field = type === 'month' ? 'is_book_of_month' : 'is_book_of_week'
-  const { data } = await supabase!.from('books').select('*').eq(field, true).limit(1)
-  return data ?? []
+  try {
+    const field = type === 'month' ? 'is_book_of_month' : 'is_book_of_week'
+    const { data } = await supabase!.from('books').select('*').eq(field, true).limit(1)
+    return data ?? []
+  } catch { return [] }
 }
 
 export async function searchBooks(searchTerm: string): Promise<Book[]> {
-  const term = `%${searchTerm.toLowerCase()}%`
-  const { data } = await supabase!
-    .from('books')
-    .select('*')
-    .or(`title.ilike.${term},author.ilike.${term},tags.cs.{${searchTerm.toLowerCase()}}`)
-    .order('created_at', { ascending: false })
-    .limit(50)
-  return data ?? []
+  try {
+    const term = `%${searchTerm.toLowerCase()}%`
+    const { data } = await supabase!
+      .from('books')
+      .select('*')
+      .or(`title.ilike.${term},author.ilike.${term},tags.cs.{${searchTerm.toLowerCase()}}`)
+      .order('created_at', { ascending: false })
+      .limit(50)
+    return data ?? []
+  } catch { return [] }
 }
 
 // ─── Borrowing ────────────────────────────────────────────────
@@ -175,17 +187,19 @@ export async function getReadingProgress(
 // ─── Reading Plans ────────────────────────────────────────────
 
 export async function getChurchReadingPlan(): Promise<ReadingPlan | null> {
-  const { data } = await supabase!
-    .from('reading_plans')
-    .select('*, reading_plan_entries(*)')
-    .eq('type', 'church')
-    .limit(1)
-    .maybeSingle()
-  if (!data) return null
-  return {
-    ...data,
-    entries: (data as any).reading_plan_entries ?? [],
-  }
+  try {
+    const { data } = await supabase!
+      .from('reading_plans')
+      .select('*, reading_plan_entries(*)')
+      .eq('type', 'church')
+      .limit(1)
+      .maybeSingle()
+    if (!data) return null
+    return {
+      ...data,
+      entries: (data as any).reading_plan_entries ?? [],
+    }
+  } catch { return null }
 }
 
 export async function getUserReadingPlan(userId: string): Promise<ReadingPlan | null> {
