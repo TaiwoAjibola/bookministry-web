@@ -53,89 +53,180 @@ export default function HomePage() {
       <div className="min-h-screen bg-black relative overflow-hidden">
         <style>
           {`
-            @keyframes lightBeam {
-              0% { transform: translateX(-100vw) translateY(100vh); opacity: 0; }
-              10% { opacity: 0.8; }
-              40% { transform: translateX(0) translateY(0); opacity: 1; }
-              60% { opacity: 0; }
-              100% { transform: translateX(100vw) translateY(-100vh); opacity: 0; }
+            /* Layer 1 - Typography Foundation */
+            .font-display {
+              font-family: 'EB Garamond', 'Crimson Pro', serif;
+              font-weight: 400;
+              letter-spacing: -0.02em;
             }
-            .animate-lightBeam {
-              animation: lightBeam 3s ease-out forwards;
+            .font-body {
+              font-family: 'Inter', 'Source Sans Pro', sans-serif;
+              font-weight: 300;
+              letter-spacing: 0.01em;
             }
-            @keyframes bookReveal {
-              0% { transform: translateY(50px) scale(0.9); opacity: 0; }
-              50% { transform: translateY(0) scale(1); opacity: 1; }
-              100% { transform: translateY(0) scale(1); opacity: 1; }
+
+            /* Layer 2 - Motion */
+            @keyframes textFadeIn {
+              0% { opacity: 0; transform: translateY(40px); filter: blur(8px); }
+              100% { opacity: 1; transform: translateY(0); filter: blur(0); }
             }
-            .animate-bookReveal {
-              animation: bookReveal 1.5s ease-out forwards;
+            .animate-textFadeIn {
+              animation: textFadeIn 2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            }
+            @keyframes textMorph {
+              0% { transform: scaleX(0); transform-origin: left; }
+              40% { transform: scaleX(1); transform-origin: left; }
+              60% { transform: scaleX(1); transform-origin: left; }
+              100% { transform: scaleX(0); transform-origin: left; }
+            }
+            .animate-textMorph {
+              animation: textMorph 4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
               animation-delay: 2s;
             }
-            @keyframes bookOpen {
-              0% { transform: perspective(600px) rotateY(0deg); }
-              50% { transform: perspective(600px) rotateY(-45deg); }
-              100% { transform: perspective(600px) rotateY(0deg); }
+            @keyframes scrollStory {
+              0% { transform: translateY(0); opacity: 1; }
+              50% { transform: translateY(10px); opacity: 0.6; }
+              100% { transform: translateY(20px); opacity: 0.3; }
             }
-            .animate-bookOpen {
-              animation: bookOpen 2s ease-in-out forwards;
-              animation-delay: 3.5s;
+            .animate-scrollStory {
+              animation: scrollStory 2s ease-in-out infinite;
+              animation-delay: 5s;
+            }
+            @keyframes parallax {
+              0% { transform: translate3d(0, 0, 0); }
+              50% { transform: translate3d(-30px, -20px, 0); }
+              100% { transform: translate3d(0, 0, 0); }
+            }
+            .animate-parallax {
+              animation: parallax 8s ease-in-out infinite;
+            }
+
+            /* Layer 3 - Light */
+            @keyframes ambientLight {
+              0%, 100% { box-shadow: 0 0 60px rgba(124, 58, 237, 0.1); }
+              50% { box-shadow: 0 0 120px rgba(124, 58, 237, 0.3); }
+            }
+            .animate-ambientLight {
+              animation: ambientLight 6s ease-in-out infinite;
+            }
+            @keyframes spotlight {
+              0% { transform: translateX(-100%); }
+              100% { transform: translateX(100vw); }
+            }
+            .animate-spotlight {
+              animation: spotlight 4s linear infinite;
+              animation-delay: 3s;
+            }
+            @keyframes softGlow {
+              0%, 100% { filter: brightness(1) drop-shadow(0 0 40px rgba(202, 138, 4, 0.2)); }
+              50% { filter: brightness(1.2) drop-shadow(0 0 80px rgba(202, 138, 4, 0.4)); }
+            }
+            .animate-softGlow {
+              animation: softGlow 5s ease-in-out infinite;
+            }
+
+            /* Layer 4 - Shapes (Procedural) */
+            @keyframes bookGeometry {
+              0% { transform: perspective(1200px) rotateY(0deg) rotateX(0deg) scale(0.8); opacity: 0; }
+              50% { opacity: 0.8; }
+              100% { transform: perspective(1200px) rotateY(360deg) rotateX(15deg) scale(1); opacity: 1; }
+            }
+            .animate-bookGeometry {
+              animation: bookGeometry 3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+              animation-delay: 3s;
+              transform-style: preserve-3d;
+            }
+            @keyframes pageTurn {
+              0% { transform: scaleX(1) translateZ(0); }
+              50% { transform: scaleX(0.05) translateZ(20px) rotateY(80deg); }
+              100% { transform: scaleX(1) translateZ(0) rotateY(0deg); }
+            }
+            .animate-pageTurn {
+              animation: pageTurn 4s ease-in-out forwards;
+              animation-delay: 4.5s;
               transform-origin: left center;
             }
-            @keyframes typographyReveal {
-              0% { opacity: 0; transform: translateY(20px); }
-              100% { opacity: 1; transform: translateY(0); }
+            @keyframes shelfFormation {
+              0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+              50% { opacity: 0.6; }
+              100% { transform: translateY(0) rotate(360deg); opacity: 1; }
             }
-            .animate-typographyReveal {
-              animation: typographyReveal 1s ease-out forwards;
-              animation-delay: 4.5s;
+            .animate-shelfFormation {
+              animation: shelfFormation 5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
             }
-            @keyframes ambientPulse {
-              0%, 100% { opacity: 0.3; }
-              50% { opacity: 0.5; }
+
+            /* Camera-First Storytelling */
+            .camera-viewport {
+              perspective: 1000px;
+              transform-style: preserve-3d;
             }
-            .animate-ambientPulse {
-              animation: ambientPulse 4s ease-in-out infinite;
+
+            /* Procedural Book Generator */
+            .book-procedural {
+              position: relative;
+              background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+              border: 1px solid rgba(124, 58, 237, 0.2);
+              box-shadow: inset 0 0 30px rgba(124, 58, 237, 0.1), 0 10px 30px rgba(0, 0, 0, 0.5);
+              transform-style: preserve-3d;
+              transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
             }
-            @keyframes subtleFloat {
-              0%, 100% { transform: translateY(0px); }
-              50% { transform: translateY(-15px); }
+            .book-procedural:hover {
+              transform: translateY(-5px) rotateY(5deg) scale(1.05);
+              box-shadow: inset 0 0 40px rgba(124, 58, 237, 0.3), 0 20px 40px rgba(124, 58, 237, 0.2);
             }
-            .animate-subtleFloat {
-              animation: subtleFloat 6s ease-in-out infinite;
+
+            /* Particle System */
+            @keyframes scriptureParticles {
+              0% { transform: scale(0); opacity: 0; }
+              50% { transform: scale(1.5); opacity: 0.8; }
+              100% { transform: scale(1); opacity: 0; }
+            }
+            .animate-scriptureParticles {
+              animation: scriptureParticles 3s ease-out forwards;
             }
           `}
         </style>
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute inset-0 bg-gradient-to-b from-black via-zinc-900 to-black animate-ambientPulse" />
-          <div className="w-1 h-1 bg-white rounded-full animate-lightBeam" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black via-zinc-900/50 to-black" />
+          <div className="absolute inset-0 animate-spotlight bg-gradient-to-r from-transparent via-white/5 to-transparent w-32" />
         </div>
+        
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="text-center z-10 px-8">
-            <div className="relative inline-block mb-12">
-              <div className="w-32 h-48 bg-gradient-to-br from-zinc-900 to-zinc-800 rounded-sm shadow-2xl border border-zinc-700 animate-bookReveal transform -rotate-3">
-                <div className="absolute top-0 left-0 w-full h-1 bg-primary rounded-t-sm animate-bookOpen origin-left" />
+            <h1 className="font-display text-5xl sm:text-7xl lg:text-8xl font-bold text-white mb-6 animate-textFadeIn tracking-tight leading-none">
+              Preserving Biblical Truth
+            </h1>
+            
+            <div className="relative mb-12">
+              <p className="font-body text-lg sm:text-xl text-zinc-300 font-light tracking-wide animate-textFadeIn">
+                For Every Generation
+              </p>
+              <div className="absolute -bottom-4 left-1/2 transform -translate-x-1/2 w-32 h-px bg-gradient-to-r from-transparent via-primary to-transparent animate-textMorph" />
+            </div>
+            
+            <div className="relative inline-block">
+              <div className="w-40 h-56 book-procedural animate-bookGeometry transform -rotate-6">
+                <div className="absolute top-0 left-0 w-full h-1 bg-primary/50 animate-pageTurn origin-left" />
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-24 h-36 bg-gradient-to-br from-zinc-800 to-zinc-700 rounded-sm transform rotate-3 animate-bookOpen origin-left" style={{ animationDelay: '4s' }}>
-                    <div className="absolute top-0 left-0 w-full h-1 bg-accent rounded-t-sm animate-bookOpen origin-left" style={{ animationDelay: '5s' }} />
+                  <div className="w-32 h-48 book-procedural transform rotate-3 animate-bookGeometry" style={{ animationDelay: '1s' }}>
+                    <div className="absolute top-0 left-0 w-full h-1 bg-accent/50 animate-pageTurn origin-left" style={{ animationDelay: '2s' }} />
                   </div>
                 </div>
               </div>
-            </div>
-            <div className="space-y-4 animate-typographyReveal">
-              <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight">
-                Preserving Biblical Truth
-              </h1>
-              <p className="text-base sm:text-lg text-zinc-400 font-body font-light tracking-wide">
-                For Every Generation
-              </p>
+              <div className="absolute -top-6 -right-6 w-28 h-40 book-procedural animate-bookGeometry animate-softGlow" style={{ animationDelay: '0.5s' }}>
+                <div className="absolute top-0 left-0 w-full h-1 bg-primary/40 animate-pageTurn origin-left" style={{ animationDelay: '1.5s' }} />
+              </div>
             </div>
           </div>
         </div>
-        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-typographyReveal" style={{ animationDelay: '5.5s' }}>
-          <div className="flex flex-col items-center gap-2">
-            <p className="text-xs text-zinc-500 font-body tracking-widest uppercase">Scroll to Begin Journey</p>
-            <div className="w-px h-16 bg-gradient-to-b from-zinc-500 to-transparent animate-pulse" />
+        
+        <div className="absolute bottom-12 left-1/2 transform -translate-x-1/2 animate-scrollStory">
+          <div className="flex flex-col items-center gap-3">
+            <p className="text-xs text-zinc-500 font-body tracking-widest uppercase animate-textFadeIn" style={{ animationDelay: '5s' }}>Begin Your Journey</p>
+            <div className="w-px h-20 bg-gradient-to-b from-zinc-500/50 to-transparent" />
+            <svg className="w-6 h-6 text-zinc-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
           </div>
         </div>
       </div>
@@ -143,7 +234,149 @@ export default function HomePage() {
   }
 
   return (
-    <div className="bg-white relative">
+    <div className="relative">
+      {/* Layer 1 - Typography Foundation */}
+      <style jsx global>{`
+        @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Crimson+Pro:ital,wght@0,400;0,500;1,400&family=Inter:ital,wght@0,300;0,400;0,500;1,400&display=swap');
+        
+        .font-heading {
+          font-family: 'EB Garamond', 'Crimson Pro', serif;
+          font-weight: 500;
+          letter-spacing: -0.02em;
+          line-height: 1.2;
+        }
+        
+        .font-body {
+          font-family: 'Inter', 'Source Sans Pro', sans-serif;
+          font-weight: 300;
+          letter-spacing: 0.01em;
+          line-height: 1.6;
+        }
+        
+        /* Editorial Hierarchy */
+        .display-1 {
+          font-size: clamp(3rem, 8vw, 6rem);
+          font-weight: 400;
+          line-height: 1.1;
+          letter-spacing: -0.03em;
+        }
+        
+        .display-2 {
+          font-size: clamp(2rem, 6vw, 4rem);
+          font-weight: 500;
+          line-height: 1.15;
+        }
+        
+        .heading-1 {
+          font-size: clamp(1.5rem, 4vw, 2.5rem);
+          font-weight: 500;
+          line-height: 1.2;
+        }
+        
+        .heading-2 {
+          font-size: clamp(1.25rem, 3vw, 2rem);
+          font-weight: 400;
+          line-height: 1.25;
+        }
+        
+        .body-large {
+          font-size: 1.125rem;
+          line-height: 1.7;
+          font-weight: 300;
+        }
+        
+        .body-base {
+          font-size: 1rem;
+          line-height: 1.6;
+          font-weight: 300;
+        }
+        
+        .caption {
+          font-size: 0.875rem;
+          line-height: 1.4;
+          font-weight: 400;
+          letter-spacing: 0.05em;
+          text-transform: uppercase;
+        }
+      `}</style>
+      
+      {/* Color System */}
+      <style jsx>{`
+        :root {
+          --primary: #7C3AED;
+          --primary-dark: #6D28D9;
+          --primary-light: #A78BFA;
+          --accent: #CA8A04;
+          --accent-dark: #B45309;
+          --accent-light: #FACC15;
+          --white: #FFFFFF;
+          --black: #000000;
+          --dark: #171717;
+          --darker: #0A0A0A;
+          --gray-100: #F5F5F5;
+          --gray-200: #E5E5E5;
+          --gray-300: #D4D4D4;
+          --gray-400: #A3A3A3;
+          --gray-500: #737373;
+          --gray-600: #525252;
+          --gray-700: #404040;
+          --gray-800: #262626;
+          --gray-900: #171717;
+        }
+        
+        .text-primary { color: var(--primary); }
+        .text-primary-dark { color: var(--primary-dark); }
+        .text-primary-light { color: var(--primary-light); }
+        .text-accent { color: var(--accent); }
+        .text-accent-dark { color: var(--accent-dark); }
+        .text-accent-light { color: var(--accent-light); }
+        .text-white { color: var(--white); }
+        .text-black { color: var(--black); }
+        .text-dark { color: var(--dark); }
+        .text-gray-100 { color: var(--gray-100); }
+        .text-gray-200 { color: var(--gray-200); }
+        .text-gray-300 { color: var(--gray-300); }
+        .text-gray-400 { color: var(--gray-400); }
+        .text-gray-500 { color: var(--gray-500); }
+        .text-gray-600 { color: var(--gray-600); }
+        .text-gray-700 { color: var(--gray-700); }
+        .text-gray-800 { color: var(--gray-800); }
+        .text-gray-900 { color: var(--gray-900); }
+        
+        .bg-primary { background-color: var(--primary); }
+        .bg-primary-dark { background-color: var(--primary-dark); }
+        .bg-primary-light { background-color: var(--primary-light); }
+        .bg-accent { background-color: var(--accent); }
+        .bg-accent-dark { background-color: var(--accent-dark); }
+        .bg-accent-light { background-color: var(--accent-light); }
+        .bg-white { background-color: var(--white); }
+        .bg-black { background-color: var(--black); }
+        .bg-dark { background-color: var(--dark); }
+        .bg-darker { background-color: var(--darker); }
+        .bg-gray-100 { background-color: var(--gray-100); }
+        .bg-gray-200 { background-color: var(--gray-200); }
+        .bg-gray-300 { background-color: var(--gray-300); }
+        .bg-gray-400 { background-color: var(--gray-400); }
+        .bg-gray-500 { background-color: var(--gray-500); }
+        .bg-gray-600 { background-color: var(--gray-600); }
+        .bg-gray-700 { background-color: var(--gray-700); }
+        .bg-gray-800 { background-color: var(--gray-800); }
+        .bg-gray-900 { background-color: var(--gray-900); }
+        
+        .border-primary { border-color: var(--primary); }
+        .border-accent { border-color: var(--accent); }
+        .border-gray-200 { border-color: var(--gray-200); }
+        .border-gray-300 { border-color: var(--gray-300); }
+        .border-white/20 { border-color: rgba(255, 255, 255, 0.2); }
+        .border-white/10 { border-color: rgba(255, 255, 255, 0.1); }
+        .border-black/10 { border-color: rgba(0, 0, 0, 0.1); }
+      `}</style>
+      
+      {/* Screen reader content for SEO */}
+      <div className="sr-only">
+        <h1>Sovereign Grace Book Ministry</h1>
+        <p>Preserving Biblical Truth for Every Generation</p>
+      </div>
       {/* ─── Cinematic Entrance ─── */}
       <section id="entrance" className="relative min-h-screen bg-black overflow-hidden">
         <style>
