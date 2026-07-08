@@ -277,3 +277,66 @@ export async function getNotifications(): Promise<Notification[]> {
     .limit(20)
   return data ?? []
 }
+
+// ─── Landing Content ────────────────────────────────────────────
+
+export async function getLandingContent(): Promise<Record<string, any>> {
+  try {
+    const { data } = await supabase!
+      .from('landing_content')
+      .select('*')
+      .eq('is_visible', true)
+      .order('sort_order', { ascending: true })
+    const map: Record<string, any> = {}
+    for (const row of data ?? []) {
+      map[row.section] = row
+    }
+    return map
+  } catch { return {} }
+}
+
+export async function getLandingFAQs(): Promise<{ question: string; answer: string }[]> {
+  try {
+    const { data } = await supabase!
+      .from('landing_faqs')
+      .select('question, answer')
+      .eq('is_visible', true)
+      .order('sort_order', { ascending: true })
+    return data ?? []
+  } catch { return [] }
+}
+
+export async function getLandingRecommendations(): Promise<string[]> {
+  try {
+    const { data } = await supabase!
+      .from('landing_recommendations')
+      .select('audience')
+      .eq('is_visible', true)
+      .order('sort_order', { ascending: true })
+    return (data ?? []).map((r) => r.audience)
+  } catch { return [] }
+}
+
+export async function getLandingFeaturedCategories(): Promise<string[]> {
+  try {
+    const { data } = await supabase!
+      .from('landing_featured_categories')
+      .select('label')
+      .eq('is_visible', true)
+      .order('sort_order', { ascending: true })
+    return (data ?? []).map((c) => c.label)
+  } catch { return [] }
+}
+
+export async function getSiteSettings(): Promise<Record<string, string>> {
+  try {
+    const { data } = await supabase!
+      .from('site_settings')
+      .select('key, value')
+    const map: Record<string, string> = {}
+    for (const row of data ?? []) {
+      if (row.value) map[row.key] = row.value
+    }
+    return map
+  } catch { return {} }
+}

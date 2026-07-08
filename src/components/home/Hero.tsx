@@ -1,8 +1,26 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import { useReveal } from './useReveal'
+import { getLandingContent, getSiteSettings } from '@/lib/db'
 
 export function Hero() {
+  const [content, setContent] = useState<Record<string, any>>({})
+  const [settings, setSettings] = useState<Record<string, string>>({})
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    Promise.all([getLandingContent(), getSiteSettings()]).then(([c, s]) => {
+      setContent(c)
+      setSettings(s)
+      setLoading(false)
+    })
+  }, [])
+
+  const hero = content.hero
+  const heroCta = content.hero_cta
+  const videoUrl = settings.hero_video_url ?? 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260314_131748_f2ca2a28-fed7-44c8-b9a9-bd9acdd5ec31.mp4'
+
   return (
     <section className="relative min-h-screen flex flex-col items-center justify-center px-6 pt-32 pb-40 overflow-hidden">
       {/* Video Background */}
@@ -14,10 +32,7 @@ export function Hero() {
         className="absolute inset-0 w-full h-full object-cover z-0"
         poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1920' height='1080'%3E%3Crect width='100%25' height='100%25' fill='%23031b29'/%3E%3C/svg%3E"
       >
-        <source
-          src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260314_131748_f2ca2a28-fed7-44c8-b9a9-bd9acdd5ec31.mp4"
-          type="video/mp4"
-        />
+        <source src={videoUrl} type="video/mp4" />
       </video>
 
       {/* Hero Content */}
@@ -26,20 +41,19 @@ export function Hero() {
           className="font-display text-5xl sm:text-7xl md:text-8xl leading-[0.95] tracking-[-2.46px] max-w-7xl font-normal text-white animate-fade-rise"
           style={{ fontFamily: "'Instrument Serif', serif" }}
         >
-          Preserving <em className="not-italic text-white/40">Biblical Truth.</em>
+          {hero?.title ?? 'Preserving Biblical Truth.'}
         </h1>
-        <h1
-          className="font-display text-5xl sm:text-7xl md:text-8xl leading-[0.95] tracking-[-2.46px] max-w-7xl font-normal text-white animate-fade-rise delay-100"
-          style={{ fontFamily: "'Instrument Serif', serif" }}
-        >
-          Publishing Resources That{' '}
-          <em className="not-italic text-white/40">Strengthen the Church.</em>
-        </h1>
+        {hero?.subtitle && (
+          <h1
+            className="font-display text-5xl sm:text-7xl md:text-8xl leading-[0.95] tracking-[-2.46px] max-w-7xl font-normal text-white animate-fade-rise delay-100"
+            style={{ fontFamily: "'Instrument Serif', serif" }}
+          >
+            {hero.subtitle}
+          </h1>
+        )}
 
         <p className="text-white/40 text-base sm:text-lg max-w-2xl mt-8 leading-relaxed animate-fade-rise-delay font-body">
-          Sovereign Grace Book Ministries exists to source, publish, and distribute biblically sound
-          literature that equips believers, strengthens local churches, and encourages spiritual growth
-          through faithful Christian teaching.
+          {hero?.body ?? 'Sovereign Grace Book Ministries exists to source, publish, and distribute biblically sound literature that equips believers, strengthens local churches, and encourages spiritual growth through faithful Christian teaching.'}
         </p>
 
         <div className="flex flex-col sm:flex-row items-center gap-4 mt-12 animate-fade-rise-delay-2">
@@ -47,13 +61,13 @@ export function Hero() {
             href="/library"
             className="liquid-glass rounded-full px-14 py-5 text-base text-white transition-transform duration-200 hover:scale-[1.03] cursor-pointer"
           >
-            Explore Our Resources
+            {heroCta?.title ?? 'Explore Our Resources'}
           </a>
           <a
             href="#about"
             className="rounded-full px-14 py-5 text-base text-white/60 hover:text-white transition-colors duration-200 cursor-pointer"
           >
-            Learn About the Ministry
+            {heroCta?.subtitle ?? 'Learn About the Ministry'}
           </a>
         </div>
       </div>
@@ -69,61 +83,52 @@ export function Hero() {
   )
 }
 
-export function AboutSection() {
+export function AboutSection({ content }: { content?: Record<string, any> }) {
   const { ref, visible } = useReveal()
+  const about = content?.about
 
   return (
     <section id="about" ref={ref} className="relative py-32 px-6 overflow-hidden" style={{ backgroundColor: 'hsl(201 100% 9%)' }}>
       <div className={`max-w-4xl mx-auto text-center reveal ${visible ? 'visible' : ''}`}>
-        <p className="text-sm uppercase tracking-[0.3em] text-white/30 mb-6 font-body">About the Ministry</p>
+        <p className="text-sm uppercase tracking-[0.3em] text-white/30 mb-6 font-body">{about?.eyebrow ?? 'About the Ministry'}</p>
         <h2 className="font-display text-4xl sm:text-6xl leading-[1.05] text-white mb-10" style={{ fontFamily: "'Instrument Serif', serif" }}>
-          More Than Books
+          {about?.title ?? 'More Than Books'}
         </h2>
 
         <div className="space-y-6 text-white/50 text-lg leading-relaxed font-body">
-          <p>
-            Books have shaped the Church for centuries. From faithful sermons and theological works to
-            devotional writings and discipleship resources, God has continually used written truth to
-            nurture His people.
-          </p>
-          <p>
-            <em className="text-white/80 not-italic">
-              Sovereign Grace Book Ministries exists to continue that work.
-            </em>
-          </p>
-          <p>
-            Our mission is to publish, preserve, and distribute Christ-centred, doctrinally faithful
-            resources that help believers grow in grace and in the knowledge of our Lord Jesus Christ.
-          </p>
-          <p>
-            We seek to make quality biblical literature available to individuals, families, ministries,
-            and churches through publishing, library services, and a Christian bookshop.
-          </p>
+          <p>{about?.body ?? 'Books have shaped the Church for centuries.'}</p>
+          {about?.body_secondary && (
+            <p>
+              <em className="text-white/80 not-italic">
+                {about.body_secondary}
+              </em>
+            </p>
+          )}
         </div>
       </div>
     </section>
   )
 }
 
-export function MissionVisionSection() {
+export function MissionVisionSection({ content }: { content?: Record<string, any> }) {
   const { ref, visible } = useReveal()
+  const mission = content?.mission
+  const vision = content?.vision
 
   return (
     <section ref={ref} className="relative py-32 px-6" style={{ backgroundColor: 'hsl(201 100% 7%)' }}>
       <div className={`max-w-5xl mx-auto reveal ${visible ? 'visible' : ''}`}>
         <div className="grid md:grid-cols-2 gap-16 md:gap-24">
           <div className="text-center md:text-left">
-            <p className="text-sm uppercase tracking-[0.3em] text-white/30 mb-6 font-body">Our Mission</p>
+            <p className="text-sm uppercase tracking-[0.3em] text-white/30 mb-6 font-body">{mission?.eyebrow ?? 'Our Mission'}</p>
             <p className="font-display text-3xl sm:text-4xl leading-[1.15] text-white" style={{ fontFamily: "'Instrument Serif', serif" }}>
-              To glorify God by making sound biblical literature readily available for the spiritual
-              growth, discipleship, and edification of His Church.
+              {mission?.title ?? 'To glorify God by making sound biblical literature readily available for the spiritual growth, discipleship, and edification of His Church.'}
             </p>
           </div>
           <div className="text-center md:text-left">
-            <p className="text-sm uppercase tracking-[0.3em] text-white/30 mb-6 font-body">Our Vision</p>
+            <p className="text-sm uppercase tracking-[0.3em] text-white/30 mb-6 font-body">{vision?.eyebrow ?? 'Our Vision'}</p>
             <p className="font-display text-3xl sm:text-4xl leading-[1.15] text-white" style={{ fontFamily: "'Instrument Serif', serif" }}>
-              To become a trusted source of biblically faithful publications that strengthen believers,
-              equip leaders, and preserve theological truth for future generations.
+              {vision?.title ?? 'To become a trusted source of biblically faithful publications that strengthen believers, equip leaders, and preserve theological truth for future generations.'}
             </p>
           </div>
         </div>
@@ -132,27 +137,25 @@ export function MissionVisionSection() {
   )
 }
 
-export function WhatWeDoSection() {
+export function WhatWeDoSection({ content }: { content?: Record<string, any> }) {
   const { ref, visible } = useReveal()
 
-  const items = [
-    {
-      title: 'Publishing',
-      body: 'We publish and distribute books, booklets, study guides, discipleship materials, tracts, and other resources that faithfully communicate biblical truth. Every publication is carefully considered to ensure that it aligns with sound Christian doctrine and serves the spiritual needs of the Church.',
-    },
-    {
-      title: 'Library',
-      body: 'Our library provides carefully selected books for readers of all ages and levels of spiritual maturity. Whether you are beginning your Christian walk or pursuing deeper theological study, our growing collection is intended to support lifelong learning and spiritual growth.',
-    },
-    {
-      title: 'Christian Bookshop',
-      body: 'The ministry operates a Christian bookshop where believers can obtain carefully selected biblical resources. The bookshop exists to make trustworthy Christian literature accessible while encouraging a culture of reading and biblical learning.',
-    },
-    {
-      title: 'Ministry Resources',
-      body: 'Beyond books, we provide practical resources that assist churches, families, and individuals in discipleship, teaching, evangelism, and Christian living.',
-    },
+  const sections = ['what_we_do_publishing', 'what_we_do_library', 'what_we_do_bookshop', 'what_we_do_resources']
+  const defaultItems = [
+    { key: 'what_we_do_publishing', title: 'Publishing', body: 'We publish and distribute books, booklets, study guides, discipleship materials, tracts, and other resources that faithfully communicate biblical truth.' },
+    { key: 'what_we_do_library', title: 'Library', body: 'Our library provides carefully selected books for readers of all ages and levels of spiritual maturity.' },
+    { key: 'what_we_do_bookshop', title: 'Christian Bookshop', body: 'The ministry operates a Christian bookshop where believers can obtain carefully selected biblical resources.' },
+    { key: 'what_we_do_resources', title: 'Ministry Resources', body: 'Beyond books, we provide practical resources that assist churches, families, and individuals in discipleship, teaching, evangelism, and Christian living.' },
   ]
+
+  const items = sections.map((key) => {
+    const c = content?.[key]
+    return {
+      key,
+      title: c?.title ?? defaultItems.find((d) => d.key === key)?.title ?? key,
+      body: c?.body ?? defaultItems.find((d) => d.key === key)?.body ?? '',
+    }
+  })
 
   return (
     <section ref={ref} className="relative py-32 px-6" style={{ backgroundColor: 'hsl(201 100% 9%)' }}>
@@ -167,7 +170,7 @@ export function WhatWeDoSection() {
         <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
           {items.map((item, i) => (
             <div
-              key={item.title}
+              key={item.key}
               className="liquid-glass rounded-3xl p-10 transition-transform duration-300 hover:scale-[1.02]"
             >
               <div className="text-xs text-white/30 mb-4 font-body tracking-widest">0{i + 1}</div>
@@ -183,26 +186,25 @@ export function WhatWeDoSection() {
   )
 }
 
-export function WhyMattersSection() {
+export function WhyMattersSection({ content }: { content?: Record<string, any> }) {
   const { ref, visible } = useReveal()
-
-  const lines = [
-    'Healthy churches are built upon faithful teaching.',
-    'Faithful teaching depends upon faithful doctrine.',
-    'Faithful doctrine is preserved and passed from one generation to another through the careful teaching and publication of God\'s truth.',
-    'Books remain one of God\'s ordinary means of shaping believers, strengthening churches, and preserving truth across generations.',
-  ]
+  const data = content?.why_matters
 
   return (
     <section ref={ref} className="relative py-32 px-6" style={{ backgroundColor: 'hsl(201 100% 7%)' }}>
       <div className={`max-w-4xl mx-auto reveal ${visible ? 'visible' : ''}`}>
-        <p className="text-sm uppercase tracking-[0.3em] text-white/30 mb-6 font-body text-center">Why It Matters</p>
+        <p className="text-sm uppercase tracking-[0.3em] text-white/30 mb-6 font-body text-center">{data?.eyebrow ?? 'Why It Matters'}</p>
         <h2 className="font-display text-4xl sm:text-6xl text-white text-center mb-16" style={{ fontFamily: "'Instrument Serif', serif" }}>
-          Sound Biblical Literature Matters
+          {data?.title ?? 'Sound Biblical Literature Matters'}
         </h2>
 
         <div className="space-y-8">
-          {lines.map((line, i) => (
+          {[
+            'Healthy churches are built upon faithful teaching.',
+            'Faithful teaching depends upon faithful doctrine.',
+            'Faithful doctrine is preserved and passed from one generation to another through the careful teaching and publication of God\'s truth.',
+            'Books remain one of God\'s ordinary means of shaping believers, strengthening churches, and preserving truth across generations.',
+          ].map((line, i) => (
             <div key={i} className="flex items-start gap-6">
               <div className="w-12 h-px bg-white/20 mt-6 shrink-0" />
               <p className="font-display text-2xl sm:text-3xl text-white/70 leading-snug" style={{ fontFamily: "'Instrument Serif', serif" }}>
@@ -213,8 +215,7 @@ export function WhyMattersSection() {
         </div>
 
         <p className="font-display text-2xl sm:text-3xl text-white/90 leading-snug mt-16 text-center" style={{ fontFamily: "'Instrument Serif', serif" }}>
-          We believe that investing in sound Christian literature is an investment in the spiritual health
-          of the Church.
+          {data?.body ?? 'We believe that investing in sound Christian literature is an investment in the spiritual health of the Church.'}
         </p>
       </div>
     </section>

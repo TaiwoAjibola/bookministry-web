@@ -1,11 +1,12 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import { useReveal } from './useReveal'
+import { getLandingFAQs, getLandingRecommendations, getLandingFeaturedCategories, getSiteSettings } from '@/lib/db'
 
-export function FeaturedPublicationsSection() {
+export function FeaturedPublicationsSection({ featuredCats }: { featuredCats?: string[] }) {
   const { ref, visible } = useReveal()
-
-  const categories = [
+  const cats = featuredCats ?? [
     'Theology', 'Christian Living', 'Discipleship', 'Church History',
     'Family', 'Missions', 'Evangelism', 'Devotionals', 'Children\'s Resources',
   ]
@@ -25,7 +26,7 @@ export function FeaturedPublicationsSection() {
         </div>
 
         <div className="flex flex-wrap justify-center gap-3">
-          {categories.map((cat) => (
+          {cats.map((cat) => (
             <div
               key={cat}
               className="liquid-glass rounded-full px-6 py-3 text-sm text-white/60 hover:text-white transition-colors cursor-default"
@@ -87,34 +88,28 @@ export function LibraryExperienceSection() {
   )
 }
 
-export function PublishingPurposeSection() {
+export function PublishingPurposeSection({ content }: { content?: Record<string, any> }) {
   const { ref, visible } = useReveal()
+  const data = content?.publishing_purpose
 
   return (
     <section ref={ref} className="relative py-32 px-6" style={{ backgroundColor: 'hsl(201 100% 9%)' }}>
       <div className={`max-w-3xl mx-auto text-center reveal ${visible ? 'visible' : ''}`}>
-        <p className="text-sm uppercase tracking-[0.3em] text-white/30 mb-6 font-body">Publishing With Purpose</p>
+        <p className="text-sm uppercase tracking-[0.3em] text-white/30 mb-6 font-body">{data?.eyebrow ?? 'Publishing With Purpose'}</p>
         <h2 className="font-display text-4xl sm:text-6xl text-white mb-10" style={{ fontFamily: "'Instrument Serif', serif" }}>
-          Every Resource Serves the Church
+          {data?.title ?? 'Every Resource Serves the Church'}
         </h2>
-        <div className="space-y-6 text-white/40 text-lg leading-relaxed font-body">
-          <p>
-            Rather than pursuing trends, we seek to publish materials that remain biblically faithful,
-            spiritually enriching, and useful for generations to come.
-          </p>
-          <p>
-            Our editorial process values theological accuracy, clarity, and practical usefulness.
-          </p>
-        </div>
+        <p className="text-white/40 text-lg leading-relaxed font-body max-w-2xl mx-auto">
+          {data?.body ?? 'Rather than pursuing trends, we seek to publish materials that remain biblically faithful, spiritually enriching, and useful for generations to come. Our editorial process values theological accuracy, clarity, and practical usefulness.'}
+        </p>
       </div>
     </section>
   )
 }
 
-export function ReadingRecommendationsSection() {
+export function ReadingRecommendationsSection({ recommendations }: { recommendations?: string[] }) {
   const { ref, visible } = useReveal()
-
-  const audiences = [
+  const audiences = recommendations ?? [
     'New Believers', 'Church Leaders', 'Bible Study Groups', 'Families',
     'Youth', 'Children', 'Pastors', 'Teachers', 'Seminary Students',
   ]
@@ -144,23 +139,17 @@ export function ReadingRecommendationsSection() {
   )
 }
 
-export function CommitmentSection() {
+export function CommitmentSection({ content }: { content?: Record<string, any> }) {
   const { ref, visible } = useReveal()
 
   const pillars = [
-    {
-      title: 'Biblical Faithfulness',
-      body: 'Every resource should faithfully reflect the teaching of Scripture.',
-    },
-    {
-      title: 'Spiritual Growth',
-      body: 'Every publication should encourage believers toward greater maturity in Christ.',
-    },
-    {
-      title: 'Service to the Church',
-      body: 'Everything we do exists to strengthen local churches and serve God\'s people.',
-    },
-  ]
+    { key: 'commitment_faithfulness', title: 'Biblical Faithfulness', body: 'Every resource should faithfully reflect the teaching of Scripture.' },
+    { key: 'commitment_growth', title: 'Spiritual Growth', body: 'Every publication should encourage believers toward greater maturity in Christ.' },
+    { key: 'commitment_service', title: 'Service to the Church', body: 'Everything we do exists to strengthen local churches and serve God\'s people.' },
+  ].map((p) => {
+    const c = content?.[p.key]
+    return { ...p, title: c?.title ?? p.title, body: c?.body ?? p.body }
+  })
 
   return (
     <section ref={ref} className="relative py-32 px-6" style={{ backgroundColor: 'hsl(201 100% 9%)' }}>
@@ -188,27 +177,15 @@ export function CommitmentSection() {
   )
 }
 
-export function FAQSection() {
+export function FAQSection({ faqs }: { faqs?: { question: string; answer: string }[] }) {
   const { ref, visible } = useReveal()
-
-  const faqs = [
-    {
-      q: 'Can I borrow books from the library?',
-      a: 'Library borrowing policies will be available through the online library portal.',
-    },
-    {
-      q: 'Can I purchase books online?',
-      a: 'Yes. Selected books and ministry publications will be available through our online bookstore.',
-    },
-    {
-      q: 'Do you publish original works?',
-      a: 'Yes. The ministry publishes original materials as well as carefully selected biblical resources.',
-    },
-    {
-      q: 'Can churches partner with the ministry?',
-      a: 'We welcome opportunities to serve churches and ministries through trusted biblical resources.',
-    },
+  const defaultFaqs = [
+    { question: 'Can I borrow books from the library?', answer: 'Library borrowing policies will be available through the online library portal.' },
+    { question: 'Can I purchase books online?', answer: 'Yes. Selected books and ministry publications will be available through our online bookstore.' },
+    { question: 'Do you publish original works?', answer: 'Yes. The ministry publishes original materials as well as carefully selected biblical resources.' },
+    { question: 'Can churches partner with the ministry?', answer: 'We welcome opportunities to serve churches and ministries through trusted biblical resources.' },
   ]
+  const data = faqs ?? defaultFaqs
 
   return (
     <section ref={ref} className="relative py-32 px-6" style={{ backgroundColor: 'hsl(201 100% 7%)' }}>
@@ -221,13 +198,13 @@ export function FAQSection() {
         </div>
 
         <div className="space-y-4">
-          {faqs.map((faq) => (
-            <details key={faq.q} className="liquid-glass rounded-2xl p-8 group">
+          {data.map((faq, i) => (
+            <details key={i} className="liquid-glass rounded-2xl p-8 group">
               <summary className="cursor-pointer flex items-center justify-between text-white text-lg font-body font-medium list-none">
-                {faq.q}
+                {faq.question}
                 <span className="text-white/30 group-open:rotate-45 transition-transform text-2xl">+</span>
               </summary>
-              <p className="text-white/40 mt-4 leading-relaxed font-body">{faq.a}</p>
+              <p className="text-white/40 mt-4 leading-relaxed font-body">{faq.answer}</p>
             </details>
           ))}
         </div>
@@ -236,18 +213,19 @@ export function FAQSection() {
   )
 }
 
-export function NewsletterSection() {
+export function NewsletterSection({ content }: { content?: Record<string, any> }) {
   const { ref, visible } = useReveal()
+  const data = content?.newsletter
 
   return (
     <section ref={ref} className="relative py-32 px-6" style={{ backgroundColor: 'hsl(201 100% 9%)' }}>
       <div className={`max-w-3xl mx-auto text-center reveal ${visible ? 'visible' : ''}`}>
-        <p className="text-sm uppercase tracking-[0.3em] text-white/30 mb-6 font-body">Stay Connected</p>
+        <p className="text-sm uppercase tracking-[0.3em] text-white/30 mb-6 font-body">{data?.eyebrow ?? 'Stay Connected'}</p>
         <h2 className="font-display text-4xl sm:text-6xl text-white mb-6" style={{ fontFamily: "'Instrument Serif', serif" }}>
-          Receive Updates
+          {data?.title ?? 'Receive Updates'}
         </h2>
         <p className="text-white/40 mb-10 max-w-xl mx-auto font-body leading-relaxed">
-          Get updates about new publications, recommended reading, ministry news, and upcoming releases.
+          {data?.body ?? 'Get updates about new publications, recommended reading, ministry news, and upcoming releases.'}
         </p>
 
         <form className="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto" onSubmit={(e) => e.preventDefault()}>
@@ -268,22 +246,22 @@ export function NewsletterSection() {
   )
 }
 
-export function ContactSection() {
+export function ContactSection({ contactEmail, content }: { contactEmail?: string; content?: Record<string, any> }) {
   const { ref, visible } = useReveal()
+  const data = content?.contact
 
   return (
     <section ref={ref} className="relative py-32 px-6" style={{ backgroundColor: 'hsl(201 100% 7%)' }}>
       <div className={`max-w-3xl mx-auto text-center reveal ${visible ? 'visible' : ''}`}>
-        <p className="text-sm uppercase tracking-[0.3em] text-white/30 mb-6 font-body">Contact</p>
+        <p className="text-sm uppercase tracking-[0.3em] text-white/30 mb-6 font-body">{data?.eyebrow ?? 'Contact'}</p>
         <h2 className="font-display text-4xl sm:text-6xl text-white mb-6" style={{ fontFamily: "'Instrument Serif', serif" }}>
-          We&apos;d Love to Hear From You
+          {data?.title ?? "We'd Love to Hear From You"}
         </h2>
         <p className="text-white/40 mb-10 max-w-xl mx-auto font-body leading-relaxed">
-          Whether you have questions about our publications, library, bookstore, or ministry resources,
-          our team is available to assist you.
+          {data?.body ?? 'Whether you have questions about our publications, library, bookstore, or ministry resources, our team is available to assist you.'}
         </p>
         <a
-          href="mailto:hello@sovereigngracebooks.org"
+          href={`mailto:${contactEmail ?? 'hello@sovereigngracebooks.org'}`}
           className="liquid-glass rounded-full px-10 py-4 text-sm text-white transition-transform duration-200 hover:scale-[1.03] inline-block cursor-pointer"
         >
           Get in Touch →
@@ -293,27 +271,32 @@ export function ContactSection() {
   )
 }
 
-export function ClosingSection() {
+export function ClosingSection({ content }: { content?: Record<string, any> }) {
   const { ref, visible } = useReveal()
+  const data = content?.closing
 
   return (
     <section ref={ref} className="relative py-40 px-6" style={{ backgroundColor: 'hsl(201 100% 5%)' }}>
       <div className={`max-w-4xl mx-auto text-center reveal ${visible ? 'visible' : ''}`}>
         <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl text-white leading-[1.05] mb-8" style={{ fontFamily: "'Instrument Serif', serif" }}>
-          Serving the Church Through{' '}
-          <em className="not-italic text-white/40">Faithful Christian Literature</em>
+          {data?.title ?? 'Serving the Church Through'}{' '}
+          <em className="not-italic text-white/40">{'Faithful Christian Literature'}</em>
         </h2>
 
         <div className="space-y-6 text-white/40 text-lg leading-relaxed font-body max-w-2xl mx-auto">
-          <p>Our desire is simple:</p>
-          <p className="text-white/60">
-            To make sound biblical resources readily available so that believers may continue to grow in
-            grace and in the knowledge of our Lord and Saviour Jesus Christ.
-          </p>
-          <p className="font-display text-xl sm:text-2xl text-white/80 italic" style={{ fontFamily: "'Instrument Serif', serif" }}>
-            May every book, every publication, and every resource point readers to Christ, strengthen His
-            Church, and glorify God.
-          </p>
+          {data?.body ? (
+            <p className="text-white/60">
+              {data.body}
+            </p>
+          ) : (
+            <>
+              <p>Our desire is simple:</p>
+              <p className="text-white/60">
+                To make sound biblical resources readily available so that believers may continue to grow in
+                grace and in the knowledge of our Lord and Saviour Jesus Christ.
+              </p>
+            </>
+          )}
         </div>
 
         <div className="mt-20 pt-12 border-t border-white/10">
