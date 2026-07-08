@@ -1,0 +1,360 @@
+'use client'
+
+import { useReveal } from './useReveal'
+
+export function FeaturedPublicationsSection() {
+  const { ref, visible } = useReveal()
+
+  const categories = [
+    'Theology', 'Christian Living', 'Discipleship', 'Church History',
+    'Family', 'Missions', 'Evangelism', 'Devotionals', 'Children\'s Resources',
+  ]
+
+  return (
+    <section ref={ref} className="relative py-32 px-6" style={{ backgroundColor: 'hsl(201 100% 9%)' }}>
+      <div className={`max-w-7xl mx-auto reveal ${visible ? 'visible' : ''}`}>
+        <div className="text-center mb-16">
+          <p className="text-sm uppercase tracking-[0.3em] text-white/30 mb-6 font-body">Featured Publications</p>
+          <h2 className="font-display text-4xl sm:text-6xl text-white mb-6" style={{ fontFamily: "'Instrument Serif', serif" }}>
+            A Growing Collection
+          </h2>
+          <p className="text-white/40 max-w-2xl mx-auto font-body leading-relaxed">
+            Explore a growing collection of books, booklets, and biblical resources designed to encourage
+            spiritual maturity and faithful Christian living.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap justify-center gap-3">
+          {categories.map((cat) => (
+            <div
+              key={cat}
+              className="liquid-glass rounded-full px-6 py-3 text-sm text-white/60 hover:text-white transition-colors cursor-default"
+            >
+              {cat}
+            </div>
+          ))}
+        </div>
+
+        <div className="text-center mt-16">
+          <a
+            href="/library"
+            className="liquid-glass rounded-full px-10 py-4 text-sm text-white transition-transform duration-200 hover:scale-[1.03] inline-block cursor-pointer"
+          >
+            Browse All Publications →
+          </a>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function LibraryExperienceSection() {
+  const { ref, visible } = useReveal()
+
+  const discoverBy = [
+    'Subject', 'Author', 'Category', 'Reading Level', 'Audience', 'Publication Type',
+  ]
+
+  return (
+    <section ref={ref} className="relative py-32 px-6" style={{ backgroundColor: 'hsl(201 100% 7%)' }}>
+      <div className={`max-w-4xl mx-auto reveal ${visible ? 'visible' : ''}`}>
+        <p className="text-sm uppercase tracking-[0.3em] text-white/30 mb-6 font-body text-center">The Library Experience</p>
+        <h2 className="font-display text-4xl sm:text-6xl text-white text-center mb-6" style={{ fontFamily: "'Instrument Serif', serif" }}>
+          Thoughtful Reading, Lifelong Learning
+        </h2>
+        <p className="text-white/40 text-center max-w-2xl mx-auto font-body mb-16 leading-relaxed">
+          Our library is designed to encourage thoughtful reading and lifelong learning. Readers can
+          discover resources in multiple ways.
+        </p>
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+          {discoverBy.map((item) => (
+            <div
+              key={item}
+              className="liquid-glass rounded-2xl p-6 text-center text-white/60 hover:text-white transition-colors"
+            >
+              {item}
+            </div>
+          ))}
+        </div>
+
+        <p className="text-white/40 text-center mt-12 font-body leading-relaxed max-w-2xl mx-auto">
+          Whether you are preparing to teach, studying theology, or simply looking for your next book, we
+          hope the library becomes a valuable companion in your spiritual journey.
+        </p>
+      </div>
+    </section>
+  )
+}
+
+export function PublishingPurposeSection() {
+  const { ref, visible } = useReveal()
+
+  return (
+    <section ref={ref} className="relative py-32 px-6" style={{ backgroundColor: 'hsl(201 100% 9%)' }}>
+      <div className={`max-w-3xl mx-auto text-center reveal ${visible ? 'visible' : ''}`}>
+        <p className="text-sm uppercase tracking-[0.3em] text-white/30 mb-6 font-body">Publishing With Purpose</p>
+        <h2 className="font-display text-4xl sm:text-6xl text-white mb-10" style={{ fontFamily: "'Instrument Serif', serif" }}>
+          Every Resource Serves the Church
+        </h2>
+        <div className="space-y-6 text-white/40 text-lg leading-relaxed font-body">
+          <p>
+            Rather than pursuing trends, we seek to publish materials that remain biblically faithful,
+            spiritually enriching, and useful for generations to come.
+          </p>
+          <p>
+            Our editorial process values theological accuracy, clarity, and practical usefulness.
+          </p>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function ReadingRecommendationsSection() {
+  const { ref, visible } = useReveal()
+
+  const audiences = [
+    'New Believers', 'Church Leaders', 'Bible Study Groups', 'Families',
+    'Youth', 'Children', 'Pastors', 'Teachers', 'Seminary Students',
+  ]
+
+  return (
+    <section ref={ref} className="relative py-32 px-6" style={{ backgroundColor: 'hsl(201 100% 7%)' }}>
+      <div className={`max-w-5xl mx-auto reveal ${visible ? 'visible' : ''}`}>
+        <div className="text-center mb-16">
+          <p className="text-sm uppercase tracking-[0.3em] text-white/30 mb-6 font-body">Reading Recommendations</p>
+          <h2 className="font-display text-4xl sm:text-6xl text-white" style={{ fontFamily: "'Instrument Serif', serif" }}>
+            Not Sure Where to Begin?
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {audiences.map((aud) => (
+            <div
+              key={aud}
+              className="liquid-glass rounded-2xl p-6 text-center text-white/60 hover:text-white hover:scale-[1.02] transition-all cursor-default"
+            >
+              {aud}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function CommitmentSection() {
+  const { ref, visible } = useReveal()
+
+  const pillars = [
+    {
+      title: 'Biblical Faithfulness',
+      body: 'Every resource should faithfully reflect the teaching of Scripture.',
+    },
+    {
+      title: 'Spiritual Growth',
+      body: 'Every publication should encourage believers toward greater maturity in Christ.',
+    },
+    {
+      title: 'Service to the Church',
+      body: 'Everything we do exists to strengthen local churches and serve God\'s people.',
+    },
+  ]
+
+  return (
+    <section ref={ref} className="relative py-32 px-6" style={{ backgroundColor: 'hsl(201 100% 9%)' }}>
+      <div className={`max-w-7xl mx-auto reveal ${visible ? 'visible' : ''}`}>
+        <div className="text-center mb-20">
+          <p className="text-sm uppercase tracking-[0.3em] text-white/30 mb-6 font-body">Our Commitment</p>
+          <h2 className="font-display text-4xl sm:text-6xl text-white" style={{ fontFamily: "'Instrument Serif', serif" }}>
+            Guided by Three Commitments
+          </h2>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-8">
+          {pillars.map((pillar, i) => (
+            <div key={pillar.title} className="text-center">
+              <div className="text-xs text-white/20 mb-6 font-body tracking-widest">0{i + 1}</div>
+              <h3 className="font-display text-3xl text-white mb-4" style={{ fontFamily: "'Instrument Serif', serif" }}>
+                {pillar.title}
+              </h3>
+              <p className="text-white/40 leading-relaxed font-body">{pillar.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function FAQSection() {
+  const { ref, visible } = useReveal()
+
+  const faqs = [
+    {
+      q: 'Can I borrow books from the library?',
+      a: 'Library borrowing policies will be available through the online library portal.',
+    },
+    {
+      q: 'Can I purchase books online?',
+      a: 'Yes. Selected books and ministry publications will be available through our online bookstore.',
+    },
+    {
+      q: 'Do you publish original works?',
+      a: 'Yes. The ministry publishes original materials as well as carefully selected biblical resources.',
+    },
+    {
+      q: 'Can churches partner with the ministry?',
+      a: 'We welcome opportunities to serve churches and ministries through trusted biblical resources.',
+    },
+  ]
+
+  return (
+    <section ref={ref} className="relative py-32 px-6" style={{ backgroundColor: 'hsl(201 100% 7%)' }}>
+      <div className={`max-w-3xl mx-auto reveal ${visible ? 'visible' : ''}`}>
+        <div className="text-center mb-16">
+          <p className="text-sm uppercase tracking-[0.3em] text-white/30 mb-6 font-body">FAQ</p>
+          <h2 className="font-display text-4xl sm:text-6xl text-white" style={{ fontFamily: "'Instrument Serif', serif" }}>
+            Frequently Asked Questions
+          </h2>
+        </div>
+
+        <div className="space-y-4">
+          {faqs.map((faq) => (
+            <details key={faq.q} className="liquid-glass rounded-2xl p-8 group">
+              <summary className="cursor-pointer flex items-center justify-between text-white text-lg font-body font-medium list-none">
+                {faq.q}
+                <span className="text-white/30 group-open:rotate-45 transition-transform text-2xl">+</span>
+              </summary>
+              <p className="text-white/40 mt-4 leading-relaxed font-body">{faq.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function NewsletterSection() {
+  const { ref, visible } = useReveal()
+
+  return (
+    <section ref={ref} className="relative py-32 px-6" style={{ backgroundColor: 'hsl(201 100% 9%)' }}>
+      <div className={`max-w-3xl mx-auto text-center reveal ${visible ? 'visible' : ''}`}>
+        <p className="text-sm uppercase tracking-[0.3em] text-white/30 mb-6 font-body">Stay Connected</p>
+        <h2 className="font-display text-4xl sm:text-6xl text-white mb-6" style={{ fontFamily: "'Instrument Serif', serif" }}>
+          Receive Updates
+        </h2>
+        <p className="text-white/40 mb-10 max-w-xl mx-auto font-body leading-relaxed">
+          Get updates about new publications, recommended reading, ministry news, and upcoming releases.
+        </p>
+
+        <form className="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto" onSubmit={(e) => e.preventDefault()}>
+          <input
+            type="email"
+            placeholder="your@email.com"
+            className="flex-1 liquid-glass rounded-full px-6 py-4 text-white placeholder-white/30 outline-none text-sm font-body"
+          />
+          <button
+            type="submit"
+            className="liquid-glass rounded-full px-8 py-4 text-sm text-white transition-transform duration-200 hover:scale-[1.03] shrink-0"
+          >
+            Subscribe
+          </button>
+        </form>
+      </div>
+    </section>
+  )
+}
+
+export function ContactSection() {
+  const { ref, visible } = useReveal()
+
+  return (
+    <section ref={ref} className="relative py-32 px-6" style={{ backgroundColor: 'hsl(201 100% 7%)' }}>
+      <div className={`max-w-3xl mx-auto text-center reveal ${visible ? 'visible' : ''}`}>
+        <p className="text-sm uppercase tracking-[0.3em] text-white/30 mb-6 font-body">Contact</p>
+        <h2 className="font-display text-4xl sm:text-6xl text-white mb-6" style={{ fontFamily: "'Instrument Serif', serif" }}>
+          We&apos;d Love to Hear From You
+        </h2>
+        <p className="text-white/40 mb-10 max-w-xl mx-auto font-body leading-relaxed">
+          Whether you have questions about our publications, library, bookstore, or ministry resources,
+          our team is available to assist you.
+        </p>
+        <a
+          href="mailto:hello@sovereigngracebooks.org"
+          className="liquid-glass rounded-full px-10 py-4 text-sm text-white transition-transform duration-200 hover:scale-[1.03] inline-block cursor-pointer"
+        >
+          Get in Touch →
+        </a>
+      </div>
+    </section>
+  )
+}
+
+export function ClosingSection() {
+  const { ref, visible } = useReveal()
+
+  return (
+    <section ref={ref} className="relative py-40 px-6" style={{ backgroundColor: 'hsl(201 100% 5%)' }}>
+      <div className={`max-w-4xl mx-auto text-center reveal ${visible ? 'visible' : ''}`}>
+        <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl text-white leading-[1.05] mb-8" style={{ fontFamily: "'Instrument Serif', serif" }}>
+          Serving the Church Through{' '}
+          <em className="not-italic text-white/40">Faithful Christian Literature</em>
+        </h2>
+
+        <div className="space-y-6 text-white/40 text-lg leading-relaxed font-body max-w-2xl mx-auto">
+          <p>Our desire is simple:</p>
+          <p className="text-white/60">
+            To make sound biblical resources readily available so that believers may continue to grow in
+            grace and in the knowledge of our Lord and Saviour Jesus Christ.
+          </p>
+          <p className="font-display text-xl sm:text-2xl text-white/80 italic" style={{ fontFamily: "'Instrument Serif', serif" }}>
+            May every book, every publication, and every resource point readers to Christ, strengthen His
+            Church, and glorify God.
+          </p>
+        </div>
+
+        <div className="mt-20 pt-12 border-t border-white/10">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
+            <a
+              href="/library"
+              className="liquid-glass rounded-full px-10 py-4 text-sm text-white transition-transform duration-200 hover:scale-[1.03] cursor-pointer"
+            >
+              Explore Our Resources
+            </a>
+            <a
+              href="/auth"
+              className="rounded-full px-10 py-4 text-sm text-white/60 hover:text-white transition-colors cursor-pointer"
+            >
+              Create an Account
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function Footer() {
+  return (
+    <footer className="relative py-12 px-6 border-t border-white/10" style={{ backgroundColor: 'hsl(201 100% 5%)' }}>
+      <div className="max-w-7xl mx-auto">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="text-center md:text-left">
+            <p className="font-display text-2xl text-white" style={{ fontFamily: "'Instrument Serif', serif" }}>
+              Sovereign Grace Book Ministries<sup className="text-xs">®</sup>
+            </p>
+            <p className="text-white/30 text-sm mt-1 font-body">Preserving Biblical Truth for Every Generation</p>
+          </div>
+          <div className="flex items-center gap-6 text-sm text-white/40">
+            <a href="/library" className="hover:text-white transition-colors">Library</a>
+            <a href="/bible" className="hover:text-white transition-colors">Bible Plan</a>
+            <a href="/auth" className="hover:text-white transition-colors">Sign In</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  )
+}
