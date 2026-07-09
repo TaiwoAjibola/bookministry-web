@@ -7,13 +7,14 @@ import { getBook, borrowBook } from '@/lib/db'
 import { useAuth } from '@/lib/auth'
 import { getGuestId, getLocalProgress } from '@/lib/localStorage'
 import {
-  HiOutlineBookOpen,
-  HiOutlineArrowLeft,
-  HiOutlineEye,
-  HiOutlineDownload,
-  HiOutlineClock,
-  HiOutlineTag,
-} from 'react-icons/hi'
+  BookOpen,
+  ArrowLeft,
+  Eye,
+  Download,
+  Clock,
+  Tag,
+  Loader2,
+} from 'lucide-react'
 import type { Book } from '@/types'
 
 export default function BookDetailPage() {
@@ -59,18 +60,18 @@ export default function BookDetailPage() {
 
   if (loading) {
     return (
-      <div className="pt-20 min-h-screen flex items-center justify-center bg-zinc-50">
-        <div className="w-10 h-10 border-4 border-primary/20 border-t-primary rounded-full animate-spin" />
+      <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: 'hsl(201 100% 9%)' }}>
+        <Loader2 className="w-8 h-8 text-white/40 animate-spin" />
       </div>
     )
   }
 
   if (!book) {
     return (
-      <div className="pt-20 min-h-screen flex items-center justify-center bg-zinc-50">
+      <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: 'hsl(201 100% 9%)' }}>
         <div className="text-center">
-          <h1 className="font-heading text-2xl font-bold text-zinc-900 mb-2">Book not found</h1>
-          <Link href="/library" className="text-primary hover:text-primary-dark">Back to library</Link>
+          <h1 className="font-display text-3xl text-white mb-3" style={{ fontFamily: "'Instrument Serif', serif" }}>Book not found</h1>
+          <Link href="/library" className="text-white/40 hover:text-white transition-colors text-sm font-body">Back to library</Link>
         </div>
       </div>
     )
@@ -85,49 +86,49 @@ export default function BookDetailPage() {
     : `/reader/${book.id}`
 
   return (
-    <div className="pt-20 lg:pt-24 min-h-screen bg-zinc-50/50">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="min-h-screen" style={{ backgroundColor: 'hsl(201 100% 9%)' }}>
+      <div className="max-w-5xl mx-auto px-6 pt-28 lg:pt-32 pb-20">
         <Link
           href="/library"
-          className="inline-flex items-center gap-1.5 text-sm text-zinc-500 hover:text-primary mb-6 transition-colors"
+          className="inline-flex items-center gap-2 text-sm text-white/40 hover:text-white transition-colors mb-8 font-body"
         >
-          <HiOutlineArrowLeft className="w-4 h-4" />
+          <ArrowLeft className="w-4 h-4" />
           Back to Library
         </Link>
 
-        <div className="bg-white rounded-2xl border border-zinc-100 overflow-hidden shadow-sm">
+        <div className="liquid-glass rounded-3xl overflow-hidden">
           <div className="lg:flex">
             {/* Cover */}
-            <div className="lg:w-96 bg-gradient-to-br from-purple-bg to-zinc-100 flex items-center justify-center p-8 lg:p-10">
+            <div className="lg:w-96 bg-white/5 flex items-center justify-center p-10 lg:p-12">
               {book.cover_url ? (
                 <img
                   src={book.cover_url}
                   alt={book.title}
-                  className="w-full max-w-[280px] shadow-xl rounded-2xl"
+                  className="w-full max-w-[280px] shadow-2xl rounded-2xl"
                 />
               ) : (
-                <HiOutlineBookOpen className="w-32 h-32 text-primary/20" />
+                <BookOpen className="w-32 h-32 text-white/10" />
               )}
             </div>
 
             {/* Details */}
-            <div className="flex-1 p-6 lg:p-8">
+            <div className="flex-1 p-8 lg:p-10">
               <div className="flex items-start justify-between gap-4 mb-4">
                 <div>
-                  <h1 className="font-heading text-2xl lg:text-3xl font-bold text-zinc-900">
+                  <h1 className="font-display text-3xl lg:text-4xl text-white leading-[1.1]" style={{ fontFamily: "'Instrument Serif', serif" }}>
                     {book.title}
                   </h1>
-                  <p className="text-zinc-500 mt-1.5 text-lg">by {book.author}</p>
+                  <p className="text-white/40 mt-2 font-body">by {book.author}</p>
                 </div>
                 <span
-                  className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium shrink-0 ${
+                  className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium shrink-0 font-body ${
                     book.access_type === 'free'
-                      ? 'bg-green-50 text-green-700'
+                      ? 'bg-white/10 text-white/70'
                       : book.access_type === 'paid'
-                        ? 'bg-amber-50 text-amber-700'
+                        ? 'bg-amber-500/10 text-amber-400'
                         : book.access_type === 'preview'
-                          ? 'bg-blue-50 text-blue-700'
-                          : 'bg-zinc-100 text-zinc-600'
+                          ? 'bg-blue-500/10 text-blue-400'
+                          : 'bg-white/5 text-white/40'
                   }`}
                 >
                   {book.access_type}
@@ -135,13 +136,13 @@ export default function BookDetailPage() {
               </div>
 
               {book.tags && book.tags.length > 0 && (
-                <div className="flex flex-wrap gap-1.5 mb-4">
+                <div className="flex flex-wrap gap-2 mb-5">
                   {book.tags.map((tag, i) => (
                     <span
                       key={i}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs bg-purple-bg text-primary-dark"
+                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs bg-white/5 text-white/50 font-body"
                     >
-                      <HiOutlineTag className="w-3 h-3" />
+                      <Tag className="w-3 h-3" />
                       {tag}
                     </span>
                   ))}
@@ -149,16 +150,16 @@ export default function BookDetailPage() {
               )}
 
               {book.description && (
-                <p className="text-zinc-600 leading-relaxed mb-6">{book.description}</p>
+                <p className="text-white/50 leading-relaxed mb-6 font-body">{book.description}</p>
               )}
 
               {isSummary && book.summary && (
-                <div className="bg-warm-bg border border-accent-light rounded-xl p-5 mb-6">
-                  <h3 className="font-heading font-semibold text-accent mb-2 flex items-center gap-2">
-                    <HiOutlineBookOpen className="w-4 h-4" />
+                <div className="bg-white/5 rounded-2xl p-6 mb-6">
+                  <h3 className="font-display text-lg text-white mb-3 flex items-center gap-2" style={{ fontFamily: "'Instrument Serif', serif" }}>
+                    <BookOpen className="w-4 h-4 text-white/50" />
                     Summary
                   </h3>
-                  <p className="text-sm text-zinc-700 leading-relaxed">{book.summary}</p>
+                  <p className="text-sm text-white/40 leading-relaxed font-body">{book.summary}</p>
                 </div>
               )}
 
@@ -166,38 +167,38 @@ export default function BookDetailPage() {
                 {canReadFull && (
                   <Link
                     href={continueLink}
-                    className="inline-flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-xl font-medium hover:bg-primary-dark transition-all shadow-sm"
+                    className="inline-flex items-center gap-2 liquid-glass rounded-full px-7 py-3 text-sm text-white transition-transform duration-200 hover:scale-[1.03] font-body"
                   >
-                    <HiOutlineEye className="w-5 h-5" />
+                    <Eye className="w-4 h-4" />
                     {localProgress ? 'Continue Reading' : 'Start Reading'}
                   </Link>
                 )}
                 {canPreview && (
                   <Link
                     href={`/reader/${book.id}?preview=true`}
-                    className="inline-flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-xl font-medium hover:bg-primary-dark transition-all shadow-sm"
+                    className="inline-flex items-center gap-2 liquid-glass rounded-full px-7 py-3 text-sm text-white transition-transform duration-200 hover:scale-[1.03] font-body"
                   >
-                    <HiOutlineEye className="w-5 h-5" />
+                    <Eye className="w-4 h-4" />
                     Preview ({book.preview_pages} pages)
                   </Link>
                 )}
                 {book.access_type === 'paid' && !canReadFull && (
-                  <button className="inline-flex items-center gap-2 bg-accent text-white px-6 py-3 rounded-xl font-medium hover:bg-amber-600 transition-all shadow-sm">
+                  <button className="inline-flex items-center gap-2 liquid-glass rounded-full px-7 py-3 text-sm text-white transition-transform duration-200 hover:scale-[1.03] font-body">
                     Purchase — ${book.price}
                   </button>
                 )}
                 <Link
                   href={`/reader/${book.id}`}
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-medium border border-zinc-200 text-zinc-600 hover:border-primary/30 hover:text-primary transition-all"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm text-white/40 hover:text-white border border-white/10 hover:border-white/30 transition-all font-body"
                 >
-                  <HiOutlineDownload className="w-5 h-5" />
+                  <Download className="w-4 h-4" />
                   Open Reader
                 </Link>
               </div>
 
               {localProgress && (
-                <div className="mt-6 flex items-center gap-2 text-sm text-zinc-500 bg-purple-bg rounded-xl px-4 py-3">
-                  <HiOutlineClock className="w-4 h-4 text-primary" />
+                <div className="mt-6 flex items-center gap-3 text-sm text-white/50 bg-white/5 rounded-2xl px-5 py-4 font-body">
+                  <Clock className="w-4 h-4 text-white/40" />
                   <span>
                     You read up to page {localProgress.currentPage}
                   </span>
