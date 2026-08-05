@@ -55,23 +55,23 @@ function LibraryContent() {
   }
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: 'hsl(201 100% 9%)' }}>
+    <div className="min-h-screen bg-[#F6F6F6]">
       {/* Header */}
-      <section className="pt-28 lg:pt-32 pb-12 px-6" style={{ backgroundColor: 'hsl(201 100% 7%)' }}>
+      <section className="pt-28 lg:pt-32 pb-12 px-6 bg-white">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div className="animate-fade-rise">
-              <p className="text-sm uppercase tracking-[0.3em] text-white/30 mb-4 font-body">Library</p>
-              <h1 className="font-display text-5xl sm:text-6xl text-white leading-[1.05]" style={{ fontFamily: "'Instrument Serif', serif" }}>
+              <p className="text-sm uppercase tracking-[0.3em] text-accent font-semibold mb-4 font-body">Library</p>
+              <h1 className="font-display text-5xl sm:text-6xl text-primary leading-[1.05] font-bold" style={{ fontFamily: "'DM Sans', sans-serif" }}>
                 Browse Our Collection
               </h1>
-              <p className="text-white/40 mt-4 font-body max-w-xl">
+              <p className="text-muted-foreground mt-4 font-body max-w-xl">
                 Discover books, booklets, and biblical resources for your spiritual journey.
               </p>
             </div>
             <button
               onClick={() => setShowFilters(!showFilters)}
-              className="inline-flex items-center gap-2 liquid-glass rounded-full px-5 py-3 text-sm text-white/60 hover:text-white transition-colors sm:hidden shrink-0"
+              className="inline-flex items-center gap-2 bg-primary text-white rounded-full px-5 py-3 text-sm hover:scale-[1.03] transition-transform sm:hidden shrink-0"
             >
               <SlidersHorizontal className="w-4 h-4" />
               Filters {activeFilters > 0 && `(${activeFilters})`}
@@ -81,52 +81,52 @@ function LibraryContent() {
           {/* Search + Filters */}
           <div className="mt-10 flex flex-col gap-3 max-w-2xl">
             <div className="relative">
-              <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-white/30" />
+              <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground/50" />
               <input
                 type="text"
                 placeholder="Search by title, author, or tags..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-14 pr-5 py-4 rounded-full text-sm text-white placeholder-white/30 bg-white/5 border border-white/10 focus:outline-none focus:border-white/30 focus:bg-white/[0.08] transition-all font-body"
+                className="w-full pl-14 pr-5 py-4 rounded-full text-sm text-primary placeholder-muted-foreground bg-white border border-border focus:outline-none focus:border-primary transition-all font-body"
               />
             </div>
             <div className={`flex flex-wrap gap-2 ${showFilters ? 'flex' : 'hidden sm:flex'}`}>
               <select
                 value={filterCat}
                 onChange={(e) => { setFilterCat(e.target.value); setFilterSub('') }}
-                className="px-5 py-3 rounded-full text-sm text-white/60 bg-white/5 border border-white/10 focus:outline-none focus:border-white/30 transition-all appearance-none cursor-pointer font-body"
+                className="px-5 py-3 rounded-full text-sm text-primary bg-white border border-border focus:outline-none focus:border-primary transition-all appearance-none cursor-pointer font-body"
               >
-                <option value="" className="bg-[hsl(201,100%,9%)]">All Categories</option>
+                <option value="">All Categories</option>
                 {categories.map((c) => (
-                  <option key={c.id} value={c.id} className="bg-[hsl(201,100%,9%)]">{c.name}</option>
+                  <option key={c.id} value={c.id}>{c.name}</option>
                 ))}
               </select>
               <select
                 value={filterSub}
                 onChange={(e) => setFilterSub(e.target.value)}
-                className="px-5 py-3 rounded-full text-sm text-white/60 bg-white/5 border border-white/10 focus:outline-none focus:border-white/30 transition-all appearance-none cursor-pointer font-body disabled:opacity-30"
+                className="px-5 py-3 rounded-full text-sm text-primary bg-white border border-border focus:outline-none focus:border-primary transition-all appearance-none cursor-pointer font-body disabled:opacity-30"
                 disabled={!filterCat}
               >
-                <option value="" className="bg-[hsl(201,100%,9%)]">All Subcategories</option>
+                <option value="">All Subcategories</option>
                 {allSubs.map((s) => (
-                  <option key={s.id} value={s.id} className="bg-[hsl(201,100%,9%)]">{s.name}</option>
+                  <option key={s.id} value={s.id}>{s.name}</option>
                 ))}
               </select>
               <select
                 value={filterAccess}
                 onChange={(e) => setFilterAccess(e.target.value)}
-                className="px-5 py-3 rounded-full text-sm text-white/60 bg-white/5 border border-white/10 focus:outline-none focus:border-white/30 transition-all appearance-none cursor-pointer font-body"
+                className="px-5 py-3 rounded-full text-sm text-primary bg-white border border-border focus:outline-none focus:border-primary transition-all appearance-none cursor-pointer font-body"
               >
-                <option value="" className="bg-[hsl(201,100%,9%)]">All Access</option>
-                <option value="free" className="bg-[hsl(201,100%,9%)]">Free</option>
-                <option value="preview" className="bg-[hsl(201,100%,9%)]">Preview</option>
-                <option value="summary" className="bg-[hsl(201,100%,9%)]">Summary</option>
-                <option value="paid" className="bg-[hsl(201,100%,9%)]">Paid</option>
+                <option value="">All Access</option>
+                <option value="free">Free</option>
+                <option value="preview">Preview</option>
+                <option value="summary">Summary</option>
+                <option value="paid">Paid</option>
               </select>
               {activeFilters > 0 && (
                 <button
                   onClick={clearFilters}
-                  className="inline-flex items-center gap-1 px-4 py-3 text-sm text-white/40 hover:text-white transition-colors font-body"
+                  className="inline-flex items-center gap-1 px-4 py-3 text-sm text-muted-foreground hover:text-primary transition-colors font-body"
                 >
                   <X className="w-4 h-4" />
                   Clear
@@ -142,35 +142,35 @@ function LibraryContent() {
         {loading ? (
           <div className="min-h-[40vh] flex items-center justify-center">
             <div className="text-center">
-              <div className="w-10 h-10 border-2 border-white/20 border-t-white rounded-full animate-spin mx-auto mb-4" />
-              <p className="text-sm text-white/30 font-body">Searching...</p>
+              <div className="w-10 h-10 border-2 border-accent/30 border-t-accent rounded-full animate-spin mx-auto mb-4" />
+              <p className="text-sm text-muted-foreground font-body">Searching...</p>
             </div>
           </div>
         ) : books.length === 0 ? (
           <div className="min-h-[40vh] flex items-center justify-center">
             <div className="text-center max-w-sm">
-              <div className="w-20 h-20 liquid-glass rounded-3xl flex items-center justify-center mx-auto mb-6">
-                <BookMarked className="w-10 h-10 text-white/30" />
+              <div className="w-20 h-20 bg-white border-b-8 border-accent rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-sm">
+                <BookMarked className="w-10 h-10 text-primary/30" />
               </div>
-              <h3 className="font-display text-2xl text-white mb-2" style={{ fontFamily: "'Instrument Serif', serif" }}>No books found</h3>
-              <p className="text-sm text-white/40 font-body">
+              <h3 className="font-display text-2xl text-primary font-bold mb-2" style={{ fontFamily: "'DM Sans', sans-serif" }}>No books found</h3>
+              <p className="text-sm text-muted-foreground font-body">
                 Try adjusting your search or filters to find what you&apos;re looking for.
               </p>
             </div>
           </div>
         ) : (
           <>
-            <p className="text-sm text-white/40 mb-8 font-body">
-              Showing <span className="text-white/80 font-medium">{books.length}</span> book{books.length !== 1 && 's'}
+            <p className="text-sm text-muted-foreground mb-8 font-body">
+              Showing <span className="text-primary font-bold">{books.length}</span> book{books.length !== 1 && 's'}
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5">
               {books.map((book) => (
                 <Link
                   key={book.id}
                   href={`/books/${book.id}`}
-                  className="group liquid-glass rounded-2xl overflow-hidden transition-transform duration-300 hover:scale-[1.02]"
+                  className="group bg-white rounded-2xl overflow-hidden border-b-8 border-accent shadow-sm transition-transform duration-300 hover:scale-[1.02]"
                 >
-                  <div className="aspect-[3/4] bg-white/5 flex items-center justify-center overflow-hidden">
+                  <div className="aspect-[3/4] bg-[#F6F6F6] flex items-center justify-center overflow-hidden">
                     {book.cover_url ? (
                       <img
                         src={book.cover_url}
@@ -178,23 +178,23 @@ function LibraryContent() {
                         className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                       />
                     ) : (
-                      <BookOpen className="w-12 h-12 text-white/10" />
+                      <BookOpen className="w-12 h-12 text-primary/20" />
                     )}
                   </div>
                   <div className="p-4">
-                    <h3 className="font-display text-base text-white group-hover:text-white/80 transition-colors truncate" style={{ fontFamily: "'Instrument Serif', serif" }}>
+                    <h3 className="font-display text-base text-primary font-bold truncate" style={{ fontFamily: "'DM Sans', sans-serif" }}>
                       {book.title}
                     </h3>
-                    <p className="text-xs text-white/30 mt-1 truncate font-body">{book.author}</p>
+                    <p className="text-xs text-muted-foreground mt-1 truncate font-body">{book.author}</p>
                     <span
                       className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-medium mt-3 font-body ${
                         book.access_type === 'free'
-                          ? 'bg-white/10 text-white/70'
+                          ? 'bg-emerald-50 text-emerald-700'
                           : book.access_type === 'paid'
-                            ? 'bg-amber-500/10 text-amber-400'
+                            ? 'bg-amber-50 text-amber-700'
                             : book.access_type === 'preview'
-                              ? 'bg-blue-500/10 text-blue-400'
-                              : 'bg-white/5 text-white/40'
+                              ? 'bg-blue-50 text-blue-700'
+                              : 'bg-zinc-100 text-zinc-600'
                       }`}
                     >
                       {book.access_type}
@@ -213,8 +213,8 @@ function LibraryContent() {
 export default function LibraryPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: 'hsl(201 100% 9%)' }}>
-        <div className="w-10 h-10 border-2 border-white/20 border-t-white rounded-full animate-spin" />
+      <div className="min-h-screen flex items-center justify-center bg-[#F6F6F6]">
+        <div className="w-10 h-10 border-2 border-accent/30 border-t-accent rounded-full animate-spin" />
       </div>
     }>
       <LibraryContent />

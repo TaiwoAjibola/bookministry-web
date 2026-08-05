@@ -1,21 +1,14 @@
 import type { Metadata } from 'next'
-import { Instrument_Serif, Inter } from 'next/font/google'
+import { DM_Sans } from 'next/font/google'
 import './globals.css'
 import { AuthProvider } from '@/lib/auth'
 import Navbar from '@/components/Navbar'
 
-const instrumentSerif = Instrument_Serif({
+const dmSans = DM_Sans({
   subsets: ['latin'],
-  variable: '--font-display',
+  variable: '--font-dm-sans',
   display: 'swap',
-  weight: ['400'],
-})
-
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-body',
-  display: 'swap',
-  weight: ['400', '500'],
+  weight: ['400', '500', '700'],
 })
 
 export const metadata: Metadata = {
@@ -26,7 +19,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${instrumentSerif.variable} ${inter.variable}`}>
+    <html lang="en" className={dmSans.variable}>
       <body className="font-body antialiased">
         <AuthProvider>
           <Navbar />

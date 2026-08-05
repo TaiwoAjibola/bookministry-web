@@ -60,18 +60,18 @@ export default function BookDetailPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: 'hsl(201 100% 9%)' }}>
-        <Loader2 className="w-8 h-8 text-white/40 animate-spin" />
+      <div className="min-h-screen flex items-center justify-center bg-[#F6F6F6]">
+        <Loader2 className="w-8 h-8 text-accent animate-spin" />
       </div>
     )
   }
 
   if (!book) {
     return (
-      <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: 'hsl(201 100% 9%)' }}>
+      <div className="min-h-screen flex items-center justify-center bg-[#F6F6F6]">
         <div className="text-center">
-          <h1 className="font-display text-3xl text-white mb-3" style={{ fontFamily: "'Instrument Serif', serif" }}>Book not found</h1>
-          <Link href="/library" className="text-white/40 hover:text-white transition-colors text-sm font-body">Back to library</Link>
+          <h1 className="font-display text-3xl text-primary font-bold mb-3" style={{ fontFamily: "'DM Sans', sans-serif" }}>Book not found</h1>
+          <Link href="/library" className="text-accent hover:text-primary transition-colors text-sm font-body">Back to library</Link>
         </div>
       </div>
     )
@@ -86,20 +86,20 @@ export default function BookDetailPage() {
     : `/reader/${book.id}`
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: 'hsl(201 100% 9%)' }}>
+    <div className="min-h-screen bg-[#F6F6F6]">
       <div className="max-w-5xl mx-auto px-6 pt-28 lg:pt-32 pb-20">
         <Link
           href="/library"
-          className="inline-flex items-center gap-2 text-sm text-white/40 hover:text-white transition-colors mb-8 font-body"
+          className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors mb-8 font-body"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to Library
         </Link>
 
-        <div className="liquid-glass rounded-3xl overflow-hidden">
+        <div className="bg-white border-b-8 border-accent rounded-3xl overflow-hidden shadow-sm">
           <div className="lg:flex">
             {/* Cover */}
-            <div className="lg:w-96 bg-white/5 flex items-center justify-center p-10 lg:p-12">
+            <div className="lg:w-96 bg-[#F6F6F6] flex items-center justify-center p-10 lg:p-12">
               {book.cover_url ? (
                 <img
                   src={book.cover_url}
@@ -107,7 +107,7 @@ export default function BookDetailPage() {
                   className="w-full max-w-[280px] shadow-2xl rounded-2xl"
                 />
               ) : (
-                <BookOpen className="w-32 h-32 text-white/10" />
+                <BookOpen className="w-32 h-32 text-primary/20" />
               )}
             </div>
 
@@ -115,20 +115,20 @@ export default function BookDetailPage() {
             <div className="flex-1 p-8 lg:p-10">
               <div className="flex items-start justify-between gap-4 mb-4">
                 <div>
-                  <h1 className="font-display text-3xl lg:text-4xl text-white leading-[1.1]" style={{ fontFamily: "'Instrument Serif', serif" }}>
+                  <h1 className="font-display text-3xl lg:text-4xl text-primary leading-[1.1] font-bold" style={{ fontFamily: "'DM Sans', sans-serif" }}>
                     {book.title}
                   </h1>
-                  <p className="text-white/40 mt-2 font-body">by {book.author}</p>
+                  <p className="text-muted-foreground mt-2 font-body">by {book.author}</p>
                 </div>
                 <span
                   className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium shrink-0 font-body ${
                     book.access_type === 'free'
-                      ? 'bg-white/10 text-white/70'
+                      ? 'bg-emerald-50 text-emerald-700'
                       : book.access_type === 'paid'
-                        ? 'bg-amber-500/10 text-amber-400'
+                        ? 'bg-amber-50 text-amber-700'
                         : book.access_type === 'preview'
-                          ? 'bg-blue-500/10 text-blue-400'
-                          : 'bg-white/5 text-white/40'
+                          ? 'bg-blue-50 text-blue-700'
+                          : 'bg-zinc-100 text-zinc-600'
                   }`}
                 >
                   {book.access_type}
@@ -140,7 +140,7 @@ export default function BookDetailPage() {
                   {book.tags.map((tag, i) => (
                     <span
                       key={i}
-                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs bg-white/5 text-white/50 font-body"
+                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs bg-muted text-primary font-body"
                     >
                       <Tag className="w-3 h-3" />
                       {tag}
@@ -150,16 +150,16 @@ export default function BookDetailPage() {
               )}
 
               {book.description && (
-                <p className="text-white/50 leading-relaxed mb-6 font-body">{book.description}</p>
+                <p className="text-gray-600 leading-relaxed mb-6 font-body">{book.description}</p>
               )}
 
               {isSummary && book.summary && (
-                <div className="bg-white/5 rounded-2xl p-6 mb-6">
-                  <h3 className="font-display text-lg text-white mb-3 flex items-center gap-2" style={{ fontFamily: "'Instrument Serif', serif" }}>
-                    <BookOpen className="w-4 h-4 text-white/50" />
+                <div className="bg-muted rounded-2xl p-6 mb-6">
+                  <h3 className="font-display text-lg text-primary font-bold mb-3 flex items-center gap-2" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+                    <BookOpen className="w-4 h-4 text-accent" />
                     Summary
                   </h3>
-                  <p className="text-sm text-white/40 leading-relaxed font-body">{book.summary}</p>
+                  <p className="text-sm text-gray-600 leading-relaxed font-body">{book.summary}</p>
                 </div>
               )}
 
@@ -167,7 +167,7 @@ export default function BookDetailPage() {
                 {canReadFull && (
                   <Link
                     href={continueLink}
-                    className="inline-flex items-center gap-2 liquid-glass rounded-full px-7 py-3 text-sm text-white transition-transform duration-200 hover:scale-[1.03] font-body"
+                    className="inline-flex items-center gap-2 bg-primary text-white rounded-full px-7 py-3 text-sm transition-transform duration-200 hover:scale-[1.03] font-body"
                   >
                     <Eye className="w-4 h-4" />
                     {localProgress ? 'Continue Reading' : 'Start Reading'}
@@ -176,20 +176,20 @@ export default function BookDetailPage() {
                 {canPreview && (
                   <Link
                     href={`/reader/${book.id}?preview=true`}
-                    className="inline-flex items-center gap-2 liquid-glass rounded-full px-7 py-3 text-sm text-white transition-transform duration-200 hover:scale-[1.03] font-body"
+                    className="inline-flex items-center gap-2 bg-primary text-white rounded-full px-7 py-3 text-sm transition-transform duration-200 hover:scale-[1.03] font-body"
                   >
                     <Eye className="w-4 h-4" />
                     Preview ({book.preview_pages} pages)
                   </Link>
                 )}
                 {book.access_type === 'paid' && !canReadFull && (
-                  <button className="inline-flex items-center gap-2 liquid-glass rounded-full px-7 py-3 text-sm text-white transition-transform duration-200 hover:scale-[1.03] font-body">
+                  <button className="inline-flex items-center gap-2 bg-accent text-white rounded-full px-7 py-3 text-sm transition-transform duration-200 hover:scale-[1.03] font-body">
                     Purchase — ${book.price}
                   </button>
                 )}
                 <Link
                   href={`/reader/${book.id}`}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm text-white/40 hover:text-white border border-white/10 hover:border-white/30 transition-all font-body"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm text-primary border border-border hover:border-primary transition-all font-body"
                 >
                   <Download className="w-4 h-4" />
                   Open Reader
@@ -197,8 +197,8 @@ export default function BookDetailPage() {
               </div>
 
               {localProgress && (
-                <div className="mt-6 flex items-center gap-3 text-sm text-white/50 bg-white/5 rounded-2xl px-5 py-4 font-body">
-                  <Clock className="w-4 h-4 text-white/40" />
+                <div className="mt-6 flex items-center gap-3 text-sm text-muted-foreground bg-muted rounded-2xl px-5 py-4 font-body">
+                  <Clock className="w-4 h-4 text-accent" />
                   <span>
                     You read up to page {localProgress.currentPage}
                   </span>
